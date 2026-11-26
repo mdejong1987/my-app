@@ -1,5 +1,6 @@
 import { Oswald } from "next/font/google";
 import "bulma/css/bulma.min.css";
+import "bootstrap-icons/font/bootstrap-icons.min.css";
 import "./globals.css";
 import Navigation from "./components/Navigation";
 import Hero from "./components/Hero";

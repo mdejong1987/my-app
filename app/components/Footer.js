@@ -32,7 +32,7 @@ export default function Footer() {
     <footer id="contact" className="footer">
       <div className="content columns">
         <div className="column py-5">
-          <h2 className="is-uppercase">Wij werken samen met</h2>
+          <h2 className="footer-title">Wij werken samen met</h2>
           <div className="grid">
             {partners.map((partner) => (
               <div key={partner.id} className="cell">
@@ -48,8 +48,8 @@ export default function Footer() {
         </div>
         <div className="column">
           <div className="py-5">
-            <h2 className="is-uppercase">Garage van Riel</h2>
-            <p className="is-size-4">
+            <h2 className="footer-title">Garage van Riel</h2>
+            <p className="is-size-5">
               Sinds 1913 uw vertrouwde universele autobedrijf. Eerlijke service,
               persoonlijk contact en een klantvriendelijke aanpak voor alle
               merken.
@@ -70,8 +70,8 @@ export default function Footer() {
             </div>
           </div>
           <div className="py-5">
-            <h2 className="is-uppercase">Contact</h2>
-            <address className="is-size-4 is-not-italic">
+            <h2 className="footer-title">Contact</h2>
+            <address className="is-size-5">
               <div className="py-2">
                 <i className="bi bi-geo mr-2" aria-hidden="true"></i>
                 Hoofdstraat 72, 4844 CG Terheijden
@@ -87,8 +87,8 @@ export default function Footer() {
             </address>
           </div>
           <div className="py-5">
-            <h2 className="is-uppercase">Openingstijden</h2>
-            <div className="is-size-4">
+            <h2 className="footer-title">Openingstijden</h2>
+            <div className="is-size-5">
               <div className="opening-hours">
                 <div>Maandag - Vrijdag | 08:00 - 18:00</div>
                 <div className="opening-hours-break">

@@ -1,5 +1,3 @@
-@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
-
 :root {
   --brand-primary: #0184c8;
   --brand-primary-dark: #006da6;
@@ -33,20 +31,39 @@ address {
 .content-main--numbers,
 .content-main--cta {
   background-color: var(--surface-muted);
-
-  h2 {
-    color: var(--brand-primary);
-    text-transform: uppercase;
-  }
 }
 
-.content-main--about,
-.content-main--reviews,
-.content-main--faq {
-  h2 {
-    color: var(--brand-primary);
-    text-transform: uppercase;
-  }
+/* Typografie: één schaal voor alle secties, schaalt mee op mobiel. */
+.content-main .section-title {
+  margin-bottom: 0.5em;
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--brand-primary);
+  text-transform: uppercase;
+}
+
+.content-main .section-subtitle {
+  margin-bottom: 2rem;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.content-main--services .service-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+  text-transform: uppercase;
+}
+
+.footer .footer-title {
+  margin-bottom: 0.75em;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 .content {
@@ -287,4 +304,85 @@ address {
 .back-to-top:hover,
 .back-to-top:focus {
   transform: translateY(-2px) scale(1.02);
+}
+
+.content-main--reviews {
+  .column {
+    display: flex;
+  }
+
+  .review-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow:
+      0 8px 16px rgba(10, 10, 10, 0.1),
+      0 0 0 1px rgba(10, 10, 10, 0.05);
+  }
+
+  .media-content a {
+    color: inherit;
+  }
+
+  .media-content a:hover,
+  .media-content a:focus-visible {
+    color: var(--brand-primary);
+  }
+}
+
+.review-avatar {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-avatar--initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--brand-primary);
+  color: #fff;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 1.25rem;
+}
+
+.review-google-icon {
+  font-size: 1.25rem;
+  color: var(--brand-primary);
+}
+
+.review-stars {
+  display: inline-flex;
+  gap: 0.15rem;
+  color: #f5b301;
+  font-size: 1.1rem;
+}
+
+.review-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.6;
+}
+
+.review-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.review-summary__score {
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--brand-primary);
+}
+
+.review-cta-button {
+  font-size: 1.1rem;
 }

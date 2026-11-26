@@ -67,14 +67,11 @@ export default function FaqSection() {
   };
 
   return (
-    <section
-      id="faq"
-      className="section content-main content-main--faq"
-    >
-      <div className="container">
+    <section id="faq" className="section content-main content-main--faq">
+      <div className="content container">
         <div className="columns is-centered">
           <div className="column is-8-desktop">
-            <h2 className="title is-2 mb-6 has-text-centered">
+            <h2 className="section-title mb-6 has-text-centered">
               Veelgestelde Vragen
             </h2>
 

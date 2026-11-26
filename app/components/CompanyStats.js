@@ -18,14 +18,30 @@ const formatters = {
 const formatStat = (value, decimals, suffix) =>
   `${formatters[decimals].format(value)}${suffix}`;
 
-const statistics = [
-  { label: "Jaar ervaring", value: 25, decimals: 0, suffix: "+" },
-  { label: "Auto's onderhouden per jaar", value: 1200, decimals: 0, suffix: "+" },
-  { label: "Google Beoordeling", value: 4.8, decimals: 1, suffix: "/5" },
-  { label: "Google Reviews", value: 80, decimals: 0, suffix: "+" },
-];
+// Terugvalwaarden als de Google-gegevens niet opgehaald kunnen worden.
+const FALLBACK_RATING = 4.8;
+const FALLBACK_REVIEW_COUNT = 80;
 
-export default function CompanyStats() {
+export default function CompanyStats({ googleRating, googleReviewCount }) {
+  const hasGoogleData = googleRating != null && googleReviewCount > 0;
+
+  const statistics = [
+    { label: "Jaar ervaring", value: 25, decimals: 0, suffix: "+" },
+    { label: "Auto's onderhouden per jaar", value: 1200, decimals: 0, suffix: "+" },
+    {
+      label: "Google Beoordeling",
+      value: hasGoogleData ? googleRating : FALLBACK_RATING,
+      decimals: 1,
+      suffix: "/5",
+    },
+    {
+      label: "Google Reviews",
+      value: hasGoogleData ? googleReviewCount : FALLBACK_REVIEW_COUNT,
+      decimals: 0,
+      suffix: hasGoogleData ? "" : "+",
+    },
+  ];
+
   const containerRef = useRef(null);
   const valueRefs = useRef([]);
 

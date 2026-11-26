@@ -4,11 +4,18 @@ import Services from "@/app/components/Services";
 import Faq from "@/app/components/Faq";
 import Image from "next/image";
 import { PHONE_DISPLAY_SHORT, PHONE_HREF } from "@/app/lib/contact";
+import { getGoogleReviews } from "@/app/lib/googleReviews";
 
-export default function Home() {
+export default async function Home() {
+  // Zelfde (gecachete) aanroep als in GoogleReviews: Google wordt maar één keer bevraagd.
+  const google = await getGoogleReviews();
+
   return (
     <main>
-      <CompanyStats />
+      <CompanyStats
+        googleRating={google?.rating}
+        googleReviewCount={google?.total}
+      />
 
       <section id="about" className="section content-main content-main--about">
         <div className="content container is-medium">
@@ -25,7 +32,7 @@ export default function Home() {
               </figure>
             </div>
             <div className="column is-7">
-              <h2>Over ons</h2>
+              <h2 className="section-title">Over ons</h2>
               <p>
                 Al sinds 1913 is Garagebedrijf Van Riel een vertrouwd gezicht.
                 Inmiddels staat de vierde generatie aan het roer, met nog steeds
@@ -33,7 +40,7 @@ export default function Home() {
                 een klantvriendelijke aanpak. Als universeel autobedrijf
                 onderhouden en repareren wij alle merken auto’s.
               </p>
-              <h4>Waarom kiezen voor Van Riel?</h4>
+              <h3 className="is-size-5">Waarom kiezen voor Van Riel?</h3>
               <ul>
                 <li>
                   <strong>Familiebedrijf sinds 1913:</strong> Vier generaties
@@ -65,12 +72,12 @@ export default function Home() {
 
       <section className="section content-main content-main--cta">
         <div className="content container has-text-centered">
-          <h2 className="is-size-2">Neem Contact Op</h2>
-          <h3>
+          <h2 className="section-title">Neem contact op</h2>
+          <p className="section-subtitle">
             Wilt u een afspraak maken of heeft u direct een vraag? Bel ons
             gerust!
-          </h3>
-          <div className="mb-6">
+          </p>
+          <div>
             <a href={PHONE_HREF} className="button phone-cta-button">
               <span className="icon mr-2" aria-hidden="true">
                 <i className="bi bi-telephone-fill"></i>

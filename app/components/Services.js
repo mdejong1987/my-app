@@ -108,32 +108,32 @@ export default function ServicesSection() {
       className="section content-main content-main--services"
       ref={containerRef}
     >
-      <div className="content container is-flex is-justify-content-space-between is-align-items-center mb-5">
-        <h2 className="is-size-2 title mb-0">Diensten</h2>
+      <div className="content container">
+        <div className="is-flex is-justify-content-space-between is-align-items-center mb-5">
+          <h2 className="section-title mb-0">Diensten</h2>
 
-        {pageCount > 1 && (
-          <div className="buttons">
-            <button
-              type="button"
-              className="button is-outlined is-dark"
-              onClick={() => goToPage(-1)}
-              aria-label="Vorige pagina met services"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              className="button is-outlined is-dark"
-              onClick={() => goToPage(1)}
-              aria-label="Volgende pagina met services"
-            >
-              →
-            </button>
-          </div>
-        )}
-      </div>
+          {pageCount > 1 && (
+            <div className="buttons">
+              <button
+                type="button"
+                className="button is-outlined is-dark"
+                onClick={() => goToPage(-1)}
+                aria-label="Vorige pagina met services"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                className="button is-outlined is-dark"
+                onClick={() => goToPage(1)}
+                aria-label="Volgende pagina met services"
+              >
+                →
+              </button>
+            </div>
+          )}
+        </div>
 
-      <div className="container">
         <div ref={pageRef} className="columns is-multiline" aria-live="polite">
           {visibleServices.map((service) => (
             <div
@@ -148,7 +148,7 @@ export default function ServicesSection() {
                       aria-hidden="true"
                     ></i>
                   </div>
-                  <h2 className="title is-4">{service.title}</h2>
+                  <h3 className="service-title">{service.title}</h3>
                   <p>{service.description}</p>
                 </div>
               </div>
