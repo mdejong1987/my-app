@@ -1,23 +1,48 @@
 import Image from "next/image";
-import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/app/lib/contact";
+import {
+  ADDRESS,
+  EMAIL,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  SOCIAL_LINKS,
+} from "@/app/lib/contact";
 
-// TODO: vervang door de echte partnerlogo's
-const partners = Array.from({ length: 6 }, (_, i) => ({
-  id: i,
-  src: "/images/bovag-logo.webp",
-  alt: "BOVAG Logo",
-}));
-
-const socialLinks = [
+const partners = [
   {
-    href: "https://www.instagram.com/garage.van.riel.terheijden/",
-    label: "Instagram",
-    icon: "bi-instagram",
+    src: "/images/partners/logo_bovag_liggend_0-300x134.jpg",
+    alt: "BOVAG",
+    width: 300,
+    height: 134,
   },
   {
-    href: "https://www.facebook.com/garagevanriel/",
-    label: "Facebook",
-    icon: "bi-facebook",
+    src: "/images/partners/rdw_erkend_bedrijf-300x171.jpg",
+    alt: "RDW erkend bedrijf",
+    width: 300,
+    height: 171,
+  },
+  {
+    src: "/images/partners/bwp-300x148.png",
+    alt: "BWP",
+    width: 300,
+    height: 148,
+  },
+  {
+    src: "/images/partners/fource-300x150.jpg",
+    alt: "Fource",
+    width: 300,
+    height: 150,
+  },
+  {
+    src: "/images/partners/logo_mpm-300x212.png",
+    alt: "MPM",
+    width: 300,
+    height: 212,
+  },
+  {
+    src: "/images/partners/article_OP_750px-300x208.jpg",
+    alt: "Original Parts",
+    width: 300,
+    height: 208,
   },
 ];
 
@@ -33,14 +58,15 @@ export default function Footer() {
       <div className="content columns">
         <div className="column py-5">
           <h2 className="footer-title">Wij werken samen met</h2>
-          <div className="grid">
+          <div className="partner-grid">
             {partners.map((partner) => (
-              <div key={partner.id} className="cell">
+              <div key={partner.src} className="partner-logo">
                 <Image
                   src={partner.src}
                   alt={partner.alt}
-                  width={65}
-                  height={103}
+                  width={partner.width}
+                  height={partner.height}
+                  sizes="(max-width: 768px) 45vw, 300px"
                 />
               </div>
             ))}
@@ -55,7 +81,7 @@ export default function Footer() {
               merken.
             </p>
             <div className="social-links">
-              {socialLinks.map(({ href, label, icon }) => (
+              {SOCIAL_LINKS.map(({ href, label, icon }) => (
                 <a
                   key={label}
                   href={href}
@@ -74,7 +100,7 @@ export default function Footer() {
             <address className="is-size-5">
               <div className="py-2">
                 <i className="bi bi-geo mr-2" aria-hidden="true"></i>
-                Hoofdstraat 72, 4844 CG Terheijden
+                {ADDRESS.street}, {ADDRESS.postalCode} {ADDRESS.city}
               </div>
               <div className="py-2">
                 <i className="bi bi-telephone mr-2" aria-hidden="true"></i>

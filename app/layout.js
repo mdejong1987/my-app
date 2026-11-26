@@ -6,6 +6,7 @@ import Navigation from "./components/Navigation";
 import Hero from "./components/Hero";
 import Footer from "./components/Footer";
 import BackToTopButton from "./components/BackToTopButton";
+import { BUSINESS_NAME, SITE_URL } from "./lib/contact";
 
 const oswald = Oswald({
   subsets: ["latin"],
@@ -13,11 +14,23 @@ const oswald = Oswald({
   display: "swap",
 });
 
+const title = "Garage van Riel Terheijden | APK, onderhoud & reparatie";
+const description =
+  "Garage van Riel in Terheijden: sinds 1913 uw BOVAG-erkende universele autobedrijf voor APK, onderhoud, reparatie en EV & hybride service.";
+
 export const metadata = {
-  title:
-    "Garage van Riel - Echte dorpsgarage uit Terheijden met een persoonlijke, eerlijke en transparante aanpak",
-  description:
-    "Garage van Riel in Terheijden: sinds 1913 uw BOVAG-erkende universele autobedrijf voor APK, onderhoud, reparatie en EV & hybride service.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "nl_NL",
+    url: "/",
+    siteName: BUSINESS_NAME,
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({ children }) {

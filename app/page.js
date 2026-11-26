@@ -3,8 +3,52 @@ import CompanyStats from "@/app/components/CompanyStats";
 import Services from "@/app/components/Services";
 import Faq from "@/app/components/Faq";
 import Image from "next/image";
-import { PHONE_DISPLAY_SHORT, PHONE_HREF } from "@/app/lib/contact";
+import {
+  ADDRESS,
+  BUSINESS_NAME,
+  EMAIL,
+  PHONE_HREF,
+  PHONE_DISPLAY_SHORT,
+  SITE_URL,
+  SOCIAL_LINKS,
+} from "@/app/lib/contact";
 import { getGoogleReviews } from "@/app/lib/googleReviews";
+
+// Gestructureerde bedrijfsgegevens voor Google (lokale zoekresultaten / Maps).
+function businessJsonLd(google) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    name: BUSINESS_NAME,
+    url: SITE_URL,
+    image: `${SITE_URL}/opengraph-image.jpg`,
+    logo: `${SITE_URL}/images/gvr-logo.jpg`,
+    telephone: PHONE_HREF.replace("tel:", ""),
+    email: EMAIL,
+    foundingDate: "1913",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: ADDRESS.street,
+      postalCode: ADDRESS.postalCode,
+      addressLocality: ADDRESS.city,
+      addressCountry: "NL",
+    },
+    openingHoursSpecification: [
+      { opens: "08:00", closes: "12:15" },
+      { opens: "13:00", closes: "18:00" },
+    ].map((hours) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      ...hours,
+    })),
+    sameAs: SOCIAL_LINKS.map((link) => link.href),
+  };
+
+  if (google?.url) data.hasMap = google.url;
+
+  // "<" escapen zodat de JSON nooit uit de <script>-tag kan breken.
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
 
 export default async function Home() {
   // Zelfde (gecachete) aanroep als in GoogleReviews: Google wordt maar één keer bevraagd.
@@ -12,6 +56,10 @@ export default async function Home() {
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: businessJsonLd(google) }}
+      />
       <CompanyStats
         googleRating={google?.rating}
         googleReviewCount={google?.total}
