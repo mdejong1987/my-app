@@ -2,138 +2,116 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
-gsap.registerPlugin(ScrollToPlugin);
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "#about", label: "Over ons" },
+  { href: "#services", label: "Diensten" },
+  { href: "#contact", label: "Contact" },
+];
+
+const DESKTOP_QUERY = "(min-width: 1024px)";
 
 export default function Navigation() {
   const menuRef = useRef(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const openMenu = () => {
+    setIsMenuOpen(true);
+    gsap.killTweensOf(menuRef.current);
+    gsap.fromTo(
+      menuRef.current,
+      { display: "block", overflow: "hidden", height: 0, opacity: 0 },
+      {
+        height: "auto",
+        opacity: 1,
+        duration: 0.22,
+        ease: "power2.out",
+        clearProps: "height,overflow",
+      },
+    );
+  };
+
   const closeMenu = () => {
-    if (typeof window !== "undefined" && window.innerWidth > 1023) {
-      setIsMenuOpen(false);
-      return;
-    }
-
-    if (!menuRef.current) {
-      setIsMenuOpen(false);
-      return;
-    }
-
     setIsMenuOpen(false);
 
+    // Op desktop is het menu altijd zichtbaar: geen animatie nodig.
+    if (window.matchMedia(DESKTOP_QUERY).matches) {
+      gsap.set(menuRef.current, { clearProps: "all" });
+      return;
+    }
+
+    gsap.killTweensOf(menuRef.current);
+    // Inline display houdt het menu zichtbaar tijdens de animatie, ook al is
+    // "is-active" al verwijderd. Daarna alle inline styles weer opruimen zodat
+    // Bulma (en een eventuele resize naar desktop) het overneemt.
     gsap.to(menuRef.current, {
+      display: "block",
+      overflow: "hidden",
       height: 0,
       opacity: 0,
       duration: 0.18,
       ease: "power2.in",
-      onComplete: () => {
-        gsap.set(menuRef.current, { display: "none" });
-      },
+      onComplete: () => gsap.set(menuRef.current, { clearProps: "all" }),
     });
   };
 
-  const toggleMenu = () => {
-    const nextState = !isMenuOpen;
-    setIsMenuOpen(nextState);
+  const toggleMenu = () => (isMenuOpen ? closeMenu() : openMenu());
 
-    if (!menuRef.current) {
-      return;
-    }
-
-    if (nextState) {
-      gsap.set(menuRef.current, { display: "block", overflow: "hidden" });
-      gsap.fromTo(
-        menuRef.current,
-        { height: 0, opacity: 0 },
-        { height: "auto", opacity: 1, duration: 0.22, ease: "power2.out" },
-      );
-      return;
-    }
-
-    closeMenu();
-  };
-
-  const handleNavClick = (event) => {
-    const href = event.currentTarget.getAttribute("href");
-
-    if (!href || !href.startsWith("#")) {
-      closeMenu();
-      return;
-    }
-
-    const target = document.querySelector(href);
-
-    if (!target) {
-      closeMenu();
-      return;
-    }
-
-    event.preventDefault();
-    closeMenu();
-
-    gsap.to(window, {
-      duration: 0.2,
-      ease: "power1.out",
-      scrollTo: {
-        y: target,
-        offsetY: 90,
-      },
-    });
+  // Ankers scrollen via CSS (scroll-behavior + scroll-padding-top);
+  // hier hoeven we alleen het menu te sluiten.
+  const handleNavClick = () => {
+    if (isMenuOpen) closeMenu();
   };
 
   return (
     <nav
       className="navbar is-fixed-top py-3 has-shadow"
-      role="navigation"
-      aria-label="main navigation"
+      aria-label="Hoofdnavigatie"
     >
       <div className="container">
         <div className="navbar-brand">
-          <a href="/">
+          <Link href="/">
             <Image
               src="/images/gvr-logo.jpg"
-              alt="Logo"
-              width="150"
-              height="68"
-            ></Image>
-          </a>
-          <a
+              alt="Garage van Riel"
+              width={150}
+              height={68}
+              preload
+            />
+          </Link>
+          <button
+            type="button"
             className={`navbar-burger ${isMenuOpen ? "is-active" : ""}`}
-            role="button"
-            aria-label="menu"
+            aria-label="Menu"
             aria-expanded={isMenuOpen}
+            aria-controls="main-menu"
             onClick={toggleMenu}
           >
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
-          </a>
+          </button>
         </div>
         <div
+          id="main-menu"
           ref={menuRef}
           className={`navbar-menu ${isMenuOpen ? "is-active" : ""}`}
         >
           <div className="navbar-start is-justify-content-flex-end is-flex-grow-1">
-            <a className="navbar-item" href="/" onClick={handleNavClick}>
-              Home
-            </a>
-            <a className="navbar-item" href="#about" onClick={handleNavClick}>
-              About
-            </a>
-            <a
-              className="navbar-item"
-              href="#services"
-              onClick={handleNavClick}
-            >
-              Services
-            </a>
-            <a className="navbar-item" href="#contact" onClick={handleNavClick}>
-              Contact
-            </a>
+            {navItems.map(({ href, label }) => (
+              <a
+                key={href}
+                className="navbar-item"
+                href={href}
+                onClick={handleNavClick}
+              >
+                {label}
+              </a>
+            ))}
           </div>
         </div>
       </div>

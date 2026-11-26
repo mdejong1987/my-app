@@ -1,6 +1,10 @@
-@import "../node_modules/bulma/css/bulma.min.css";
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
-@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap");
+
+:root {
+  --brand-primary: #0184c8;
+  --brand-primary-dark: #006da6;
+  --surface-muted: #f1f2f6;
+}
 
 h1,
 h2,
@@ -8,26 +12,30 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Oswald", sans-serif;
+  font-family: var(--font-oswald), sans-serif;
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 90px;
 }
 
-section[id],
-[id] {
-  scroll-margin-top: 90px;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+address {
+  font-style: normal;
 }
 
 .content-main--services,
 .content-main--numbers,
 .content-main--cta {
-  background-color: #f1f2f6;
+  background-color: var(--surface-muted);
 
   h2 {
-    color: #0184c8;
+    color: var(--brand-primary);
     text-transform: uppercase;
   }
 }
@@ -36,7 +44,7 @@ section[id],
 .content-main--reviews,
 .content-main--faq {
   h2 {
-    color: #0184c8;
+    color: var(--brand-primary);
     text-transform: uppercase;
   }
 }
@@ -89,6 +97,24 @@ section[id],
   font-size: 1.5rem;
   font-weight: 700;
   white-space: normal;
+  border: 2px solid var(--brand-primary);
+  background-color: var(--brand-primary);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--brand-primary-dark);
+    background-color: var(--brand-primary-dark);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    transform: translateY(-2px);
+  }
 }
 
 @media screen and (max-width: 480px) {
@@ -148,9 +174,9 @@ section[id],
     min-width: 13rem;
     min-height: 3.5rem;
     padding: 0.75rem 1.5rem;
-    border: 2px solid #0184c8;
+    border: 2px solid var(--brand-primary);
     border-radius: 50px;
-    background-color: #0184c8;
+    background-color: var(--brand-primary);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
     font-weight: 700;
     transition:
@@ -161,8 +187,8 @@ section[id],
 
     &:hover,
     &:focus-visible {
-      border-color: #006da6;
-      background-color: #006da6;
+      border-color: var(--brand-primary-dark);
+      background-color: var(--brand-primary-dark);
       color: #fff;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       transform: translateY(-2px);
@@ -181,10 +207,57 @@ section[id],
 }
 
 .content-main--services {
+  position: relative;
+  overflow: hidden;
+
+  .column {
+    display: flex;
+  }
+
   .card {
+    width: 100%;
+    border-radius: 12px;
     box-shadow:
       0 8px 16px rgba(10, 10, 10, 0.1),
       0 0 0 1px rgba(10, 10, 10, 0.05);
+  }
+
+  .service-icon {
+    font-size: 4rem;
+  }
+}
+
+.faq-item {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.faq-question {
+  width: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.faq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center;
+}
+
+.faq-answer {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+
+  p {
+    line-height: 1.6;
   }
 }
 

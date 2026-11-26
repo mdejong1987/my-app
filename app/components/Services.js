@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
-const baseServices = [
+gsap.registerPlugin(useGSAP);
+
+const services = [
   {
     title: "ACCU's",
     description:
@@ -38,7 +40,7 @@ const baseServices = [
   {
     title: "Onderhoudsbeurten",
     description:
-      "Waarom is onderhoud zo belangrijk en wat is nu het verschil tussen een kleine en grote beurt?En wanneer heeft mijn auto welk onderhoud nodig?",
+      "Waarom is onderhoud zo belangrijk en wat is nu het verschil tussen een kleine en grote beurt? En wanneer heeft mijn auto welk onderhoud nodig?",
   },
   {
     title: "Pechhulp",
@@ -52,35 +54,36 @@ const baseServices = [
   },
 ];
 
+const MOBILE_QUERY = "(max-width: 768px)";
+const PAGE_SIZE_DESKTOP = 6;
+const PAGE_SIZE_MOBILE = 2;
+
 export default function ServicesSection() {
   const containerRef = useRef(null);
   const pageRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(0);
-  const [pageSize, setPageSize] = useState(6);
-  const pageCount = Math.ceil(baseServices.length / pageSize);
+  const [pageSize, setPageSize] = useState(PAGE_SIZE_DESKTOP);
+  const pageCount = Math.ceil(services.length / pageSize);
 
-  const goToPage = (direction) => {
-    setCurrentPage((page) => (page + direction + pageCount) % pageCount);
-  };
-
+  // matchMedia vuurt alleen bij het passeren van het breakpoint,
+  // i.p.v. bij elke pixel resize.
   useEffect(() => {
-    const updatePageSize = () => {
-      const nextPageSize = window.innerWidth <= 768 ? 2 : 6;
-
-      if (nextPageSize !== pageSize) {
-        setCurrentPage(0);
-        setPageSize(nextPageSize);
-      }
+    const mediaQuery = window.matchMedia(MOBILE_QUERY);
+    const update = () => {
+      setPageSize(mediaQuery.matches ? PAGE_SIZE_MOBILE : PAGE_SIZE_DESKTOP);
+      setCurrentPage(0);
     };
 
-    updatePageSize();
-    window.addEventListener("resize", updatePageSize);
-
-    return () => window.removeEventListener("resize", updatePageSize);
-  }, [pageSize]);
+    update();
+    mediaQuery.addEventListener("change", update);
+    return () => mediaQuery.removeEventListener("change", update);
+  }, []);
 
   useGSAP(
     () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
       gsap.fromTo(
         pageRef.current,
         { opacity: 0, x: 16 },
@@ -90,66 +93,67 @@ export default function ServicesSection() {
     { scope: containerRef, dependencies: [currentPage, pageSize] },
   );
 
+  const goToPage = (direction) => {
+    setCurrentPage((page) => (page + direction + pageCount) % pageCount);
+  };
+
+  const visibleServices = services.slice(
+    currentPage * pageSize,
+    (currentPage + 1) * pageSize,
+  );
+
   return (
     <section
       id="services"
       className="section content-main content-main--services"
       ref={containerRef}
-      style={{ overflow: "hidden", position: "relative" }}
     >
       <div className="content container is-flex is-justify-content-space-between is-align-items-center mb-5">
-        <h2 className="is-size-2 title mb-0">Services</h2>
+        <h2 className="is-size-2 title mb-0">Diensten</h2>
 
-        <div className="buttons">
-          <button
-            className="button is-outlined is-dark"
-            onClick={() => goToPage(-1)}
-            aria-label="Vorige pagina met services"
-          >
-            ←
-          </button>
-          <button
-            className="button is-outlined is-dark"
-            onClick={() => goToPage(1)}
-            aria-label="Volgende pagina met services"
-          >
-            →
-          </button>
-        </div>
+        {pageCount > 1 && (
+          <div className="buttons">
+            <button
+              type="button"
+              className="button is-outlined is-dark"
+              onClick={() => goToPage(-1)}
+              aria-label="Vorige pagina met services"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className="button is-outlined is-dark"
+              onClick={() => goToPage(1)}
+              aria-label="Volgende pagina met services"
+            >
+              →
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="container">
-        <div ref={pageRef} className="columns is-multiline">
-          {baseServices
-            .slice(currentPage * pageSize, (currentPage + 1) * pageSize)
-            .map((service) => (
-              <div
-                key={service.title}
-                className="column is-half-tablet is-one-third-desktop"
-                style={{ display: "flex" }}
-              >
-                <div
-                  className="card"
-                  style={{
-                    width: "100%",
-                    borderRadius: "12px",
-                    boxShadow: "0 8px 24px rgba(0,0,0,0.06)",
-                  }}
-                >
-                  <div className="card-content">
-                    <div className="has-text-centered mb-4">
-                      <i
-                        className="bi bi-car-front"
-                        style={{ fontSize: "4rem" }}
-                        aria-hidden="true"
-                      ></i>
-                    </div>
-                    <h2 className="title is-4">{service.title}</h2>
-                    <p>{service.description}</p>
+        <div ref={pageRef} className="columns is-multiline" aria-live="polite">
+          {visibleServices.map((service) => (
+            <div
+              key={service.title}
+              className="column is-half-tablet is-one-third-desktop"
+            >
+              <div className="card">
+                <div className="card-content">
+                  <div className="has-text-centered mb-4">
+                    <i
+                      className="bi bi-car-front service-icon"
+                      aria-hidden="true"
+                    ></i>
                   </div>
+                  <h2 className="title is-4">{service.title}</h2>
+                  <p>{service.description}</p>
                 </div>
               </div>
-            ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

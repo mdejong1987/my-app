@@ -3,6 +3,7 @@ import CompanyStats from "@/app/components/CompanyStats";
 import Services from "@/app/components/Services";
 import Faq from "@/app/components/Faq";
 import Image from "next/image";
+import { PHONE_DISPLAY_SHORT, PHONE_HREF } from "@/app/lib/contact";
 
 export default function Home() {
   return (
@@ -70,9 +71,11 @@ export default function Home() {
             gerust!
           </h3>
           <div className="mb-6">
-            <a href="tel:0765931215" className="button phone-cta-button">
-              <span className="icon mr-2">📞</span>
-              <span>076 593 1215</span>
+            <a href={PHONE_HREF} className="button phone-cta-button">
+              <span className="icon mr-2" aria-hidden="true">
+                <i className="bi bi-telephone-fill"></i>
+              </span>
+              <span>{PHONE_DISPLAY_SHORT}</span>
             </a>
           </div>
         </div>

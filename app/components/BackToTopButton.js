@@ -1,18 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import gsap from "gsap";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-
-gsap.registerPlugin(ScrollToPlugin);
 
 export default function BackToTopButton() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsVisible(window.scrollY > 500);
-    };
+    const handleScroll = () => setIsVisible(window.scrollY > 500);
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -20,15 +14,9 @@ export default function BackToTopButton() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleClick = () => {
-    gsap.to(window, {
-      duration: 0.7,
-      ease: "power2.inOut",
-      scrollTo: {
-        y: 0,
-      },
-    });
-  };
+  // "smooth" volgt de scroll-behavior uit globals.css, die al rekening houdt
+  // met prefers-reduced-motion.
+  const handleClick = () => window.scrollTo({ top: 0 });
 
   return (
     <button
@@ -38,6 +26,7 @@ export default function BackToTopButton() {
       }`}
       onClick={handleClick}
       aria-label="Terug naar boven"
+      tabIndex={isVisible ? 0 : -1}
     >
       <span className="icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">

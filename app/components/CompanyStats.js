@@ -7,20 +7,27 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+const formatters = {
+  0: new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 }),
+  1: new Intl.NumberFormat("nl-NL", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }),
+};
+
+const formatStat = (value, decimals, suffix) =>
+  `${formatters[decimals].format(value)}${suffix}`;
+
 const statistics = [
   { label: "Jaar ervaring", value: 25, decimals: 0, suffix: "+" },
-  {
-    label: "Auto's onderhouden per jaar",
-    value: 1200,
-    decimals: 0,
-    suffix: "+",
-  },
+  { label: "Auto's onderhouden per jaar", value: 1200, decimals: 0, suffix: "+" },
   { label: "Google Beoordeling", value: 4.8, decimals: 1, suffix: "/5" },
   { label: "Google Reviews", value: 80, decimals: 0, suffix: "+" },
 ];
 
 export default function CompanyStats() {
   const containerRef = useRef(null);
+  const valueRefs = useRef([]);
 
   useGSAP(
     () => {
@@ -28,20 +35,12 @@ export default function CompanyStats() {
         return;
       }
 
-      const values = containerRef.current.querySelectorAll("[data-count]");
-
-      values.forEach((element) => {
-        const target = Number(element.dataset.count);
-        const decimals = Number(element.dataset.decimals);
-        const suffix = element.dataset.suffix;
-        const valueFormatter = new Intl.NumberFormat("nl-NL", {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals,
-        });
-
+      statistics.forEach(({ value, decimals, suffix }, index) => {
+        const element = valueRefs.current[index];
         const counter = { value: 0 };
+
         gsap.to(counter, {
-          value: target,
+          value,
           duration: 1.8,
           ease: "power1.out",
           snap: { value: decimals === 0 ? 1 : 0.1 },
@@ -51,7 +50,7 @@ export default function CompanyStats() {
             once: true,
           },
           onUpdate: () => {
-            element.textContent = `${valueFormatter.format(counter.value)}${suffix}`;
+            element.textContent = formatStat(counter.value, decimals, suffix);
           },
         });
       });
@@ -65,27 +64,23 @@ export default function CompanyStats() {
       className="section content-main content-main--numbers"
     >
       <div className="content container">
-        <nav className="level">
-          {statistics.map(({ label, value, decimals, suffix }) => (
+        <div className="level">
+          {statistics.map(({ label, value, decimals, suffix }, index) => (
             <div key={label} className="level-item has-text-centered">
               <div>
                 <p
+                  ref={(el) => {
+                    valueRefs.current[index] = el;
+                  }}
                   className="title is-size-1"
-                  data-count={value}
-                  data-decimals={decimals}
-                  data-suffix={suffix}
                 >
-                  {new Intl.NumberFormat("nl-NL", {
-                    minimumFractionDigits: decimals,
-                    maximumFractionDigits: decimals,
-                  }).format(value)}
-                  {suffix}
+                  {formatStat(value, decimals, suffix)}
                 </p>
                 <p className="heading is-size-5">{label}</p>
               </div>
             </div>
           ))}
-        </nav>
+        </div>
       </div>
     </section>
   );
