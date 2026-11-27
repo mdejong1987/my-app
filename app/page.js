@@ -27,6 +27,7 @@ function businessJsonLd(google) {
     telephone: PHONE_HREF.replace("tel:", ""),
     email: EMAIL,
     foundingDate: "1913",
+    areaServed: ["Terheijden", "Breda", "Drimmelen", "Made", "Wagenberg"],
     address: {
       "@type": "PostalAddress",
       streetAddress: ADDRESS.street,
@@ -56,7 +57,7 @@ export default async function Home() {
   const google = await getGoogleReviews();
 
   return (
-    <main>
+    <main id="main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: businessJsonLd(google) }}

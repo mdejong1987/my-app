@@ -2,6 +2,8 @@
   --brand-primary: #0184c8;
   --brand-primary-dark: #006da6;
   --surface-muted: #f1f2f6;
+  /* Ook formulieren en scrollbalken licht houden (zie data-theme in layout). */
+  color-scheme: light;
 }
 
 h1,
@@ -25,6 +27,26 @@ html {
 
 address {
   font-style: normal;
+}
+
+/* Alleen zichtbaar bij focus met het toetsenbord (Tab). */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-primary-dark);
+  border-radius: 8px;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  color: #fff;
+  transform: translateY(0);
 }
 
 /* Navigatie: bovenaan een zwevende, afgeronde balk; na scrollen full width. */
@@ -361,6 +383,8 @@ address {
   /* De navigatie ligt over de video heen; ruimte zodat de tekst er niet onder valt. */
   padding-top: 7rem;
   overflow: hidden;
+  /* Donkere achtergrond tot de video geladen is (of als hij niet afspeelt). */
+  background-color: #1d2b34;
 
   video {
     position: absolute;
@@ -376,6 +400,30 @@ address {
     z-index: 1;
     content: "";
     background-color: rgba(0, 0, 0, 0.45);
+  }
+
+  .video-banner__toggle {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.25rem;
+    color: #fff;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(0, 0, 0, 0.6);
+    }
   }
 
   .video-banner--content {

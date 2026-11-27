@@ -8,6 +8,7 @@ import gsap from "gsap";
 const navItems = [
   { href: "/", label: "Home" },
   { href: "#about", label: "Over ons" },
+  { href: "#team", label: "Ons team" },
   { href: "#services", label: "Diensten" },
   { href: "#contact", label: "Contact" },
 ];
@@ -26,6 +27,7 @@ const getIsScrolledOnServer = () => false;
 
 export default function Navigation() {
   const menuRef = useRef(null);
+  const burgerRef = useRef(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isScrolled = useSyncExternalStore(
     subscribeToScroll,
@@ -75,6 +77,14 @@ export default function Navigation() {
 
   const toggleMenu = () => (isMenuOpen ? closeMenu() : openMenu());
 
+  // Escape sluit het mobiele menu en zet de focus terug op de menuknop.
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape" && isMenuOpen) {
+      closeMenu();
+      burgerRef.current?.focus();
+    }
+  };
+
   // Ankers scrollen via CSS (scroll-behavior + scroll-padding-top);
   // hier hoeven we alleen het menu te sluiten.
   const handleNavClick = () => {
@@ -87,6 +97,7 @@ export default function Navigation() {
         isScrolled ? " is-scrolled" : ""
       }`}
       aria-label="Hoofdnavigatie"
+      onKeyDown={handleKeyDown}
     >
       <div className="container">
         <div className="navbar-brand">
@@ -100,6 +111,7 @@ export default function Navigation() {
             />
           </Link>
           <button
+            ref={burgerRef}
             type="button"
             className={`navbar-burger ${isMenuOpen ? "is-active" : ""}`}
             aria-label="Menu"

@@ -32,12 +32,34 @@ export const metadata = {
     title,
     description,
   },
+  // Grote preview bij delen op X/LinkedIn e.d. (gebruikt opengraph-image.jpg).
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { "max-image-preview": "large", "max-snippet": -1 },
+  },
+};
+
+// Kleurt de adresbalk van mobiele browsers in de huisstijl.
+export const viewport = {
+  themeColor: "#0184c8",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="nl" className={oswald.variable}>
+    // data-theme="light": Bulma schakelt anders automatisch naar donker
+    // bij dark mode, terwijl de site daar niet op ontworpen is.
+    <html lang="nl" className={oswald.variable} data-theme="light">
       <body>
+        {/* Voor toetsenbord- en schermlezergebruikers: menu overslaan. */}
+        <a href="#main" className="skip-link">
+          Direct naar de inhoud
+        </a>
         <header>
           <Navigation />
           <Hero />

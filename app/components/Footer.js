@@ -2,6 +2,7 @@ import Image from "next/image";
 import OpeningHours from "@/app/components/OpeningHours";
 import {
   ADDRESS,
+  BUSINESS_NAME,
   EMAIL,
   PHONE_DISPLAY,
   PHONE_HREF,
@@ -47,10 +48,15 @@ const partners = [
   },
 ];
 
+// Opent de route naar de garage in Google Maps (app op mobiel).
+const MAPS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+  `${BUSINESS_NAME}, ${ADDRESS.street}, ${ADDRESS.postalCode} ${ADDRESS.city}`,
+)}`;
+
 const legalLinks = [
-  { href: "docs/privacy-verklaring.pdf", label: "Privacyverklaring" },
-  { href: "docs/wettelijke-garantie.png", label: "Wettelijke garantie" },
-  { href: "docs/algemene-voorwaarden.pdf", label: "Algemene voorwaarden" },
+  { href: "/docs/privacy-verklaring.pdf", label: "Privacyverklaring" },
+  { href: "/docs/wettelijke-garantie.png", label: "Wettelijke garantie" },
+  { href: "/docs/algemene-voorwaarden.pdf", label: "Algemene voorwaarden" },
 ];
 
 export default function Footer() {
@@ -86,7 +92,14 @@ export default function Footer() {
               <address className="is-size-5">
                 <div className="py-2">
                   <i className="bi bi-geo mr-2" aria-hidden="true"></i>
-                  {ADDRESS.street}, {ADDRESS.postalCode} {ADDRESS.city}
+                  <a
+                    href={MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${ADDRESS.street}, ${ADDRESS.postalCode} ${ADDRESS.city} (route in Google Maps, opent in nieuw venster)`}
+                  >
+                    {ADDRESS.street}, {ADDRESS.postalCode} {ADDRESS.city}
+                  </a>
                 </div>
                 <div className="py-2">
                   <i className="bi bi-telephone mr-2" aria-hidden="true"></i>

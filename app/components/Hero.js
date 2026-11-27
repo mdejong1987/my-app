@@ -1,11 +1,10 @@
 import { PHONE_HREF } from "@/app/lib/contact";
+import HeroVideo from "@/app/components/HeroVideo";
 
 export default function Hero() {
   return (
     <div className="hero video-banner">
-      <video autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-        <source src="/videos/video-banner.mp4" type="video/mp4" />
-      </video>
+      <HeroVideo />
       <div className="video-banner--content">
         <div className="container">
           <h1 className="title is-size-1 is-size-3-mobile is-uppercase has-text-white">
