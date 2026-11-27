@@ -72,8 +72,8 @@ address {
 
 .partner-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
   width: 100%;
 }
 
@@ -81,8 +81,8 @@ address {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 140px;
-  padding: 1.25rem;
+  height: 80px;
+  padding: 0.75rem;
   background: #fff;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -102,15 +102,82 @@ address {
   gap: 1rem;
 }
 
-.opening-hours {
-  display: inline-block;
+.footer .opening-hours {
+  max-width: 420px;
+  margin: 0;
+  list-style: none;
 }
 
-.opening-hours-break {
-  margin-top: 0.25rem;
-  font-size: 0.55em;
-  line-height: 1.4;
-  opacity: 0.7;
+.footer .opening-hours-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  line-height: 1.5;
+}
+
+.footer .opening-hours-day {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.footer .opening-hours-row + .opening-hours-row {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.footer .opening-hours-row.is-today {
+  font-weight: 700;
+  color: #fff;
+  background: var(--brand-primary);
+  border-top-color: transparent;
+}
+
+.footer .opening-hours-row.is-today + .opening-hours-row {
+  border-top-color: transparent;
+}
+
+.opening-hours-badge {
+  margin-left: 0.5rem;
+  padding: 0.15em 0.5em;
+  font-size: 0.7em;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+  background: #fff;
+  border-radius: 999px;
+}
+
+.opening-hours-time {
+  white-space: nowrap;
+}
+
+.footer .opening-hours-break {
+  max-width: 420px;
+  margin-top: 0.75rem;
+  padding: 0 0.75rem;
+  font-size: 1rem;
+}
+
+/* Tijdens de lunchpauze: oranje i.p.v. blauw, zodat direct opvalt dat we even weg zijn. */
+.footer .opening-hours-row.is-today.is-lunch {
+  background: #e8890c;
+}
+
+.footer .opening-hours-row.is-lunch .opening-hours-badge {
+  color: #b86a00;
+}
+
+.footer .opening-hours-break.is-active {
+  padding: 0.6rem 0.75rem;
+  font-weight: 600;
+  color: #7a4500;
+  background: #fff3e0;
+  border-left: 4px solid #e8890c;
+  border-radius: 6px;
 }
 
 .legal-links {

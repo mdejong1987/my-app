@@ -1,4 +1,5 @@
 import Image from "next/image";
+import OpeningHours from "@/app/components/OpeningHours";
 import {
   ADDRESS,
   EMAIL,
@@ -55,86 +56,82 @@ const legalLinks = [
 export default function Footer() {
   return (
     <footer id="contact" className="footer">
-      <div className="content columns">
-        <div className="column py-5">
-          <h2 className="footer-title">Wij werken samen met</h2>
-          <div className="partner-grid">
-            {partners.map((partner) => (
-              <div key={partner.src} className="partner-logo">
-                <Image
-                  src={partner.src}
-                  alt={partner.alt}
-                  width={partner.width}
-                  height={partner.height}
-                  sizes="(max-width: 768px) 45vw, 300px"
-                />
+      <div className="container">
+        <div className="content columns">
+          <div className="column">
+            <div className="py-5">
+              <h2 className="footer-title">Garage van Riel</h2>
+              <p className="is-size-5">
+                Sinds 1913 uw vertrouwde universele autobedrijf. Eerlijke service,
+                persoonlijk contact en een klantvriendelijke aanpak voor alle
+                merken.
+              </p>
+              <div className="social-links">
+                {SOCIAL_LINKS.map(({ href, label, icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="is-size-4 has-text-dark"
+                  >
+                    <i className={`bi ${icon}`} aria-hidden="true"></i>
+                  </a>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-        <div className="column">
-          <div className="py-5">
-            <h2 className="footer-title">Garage van Riel</h2>
-            <p className="is-size-5">
-              Sinds 1913 uw vertrouwde universele autobedrijf. Eerlijke service,
-              persoonlijk contact en een klantvriendelijke aanpak voor alle
-              merken.
-            </p>
-            <div className="social-links">
-              {SOCIAL_LINKS.map(({ href, label, icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="is-size-4 has-text-dark"
-                >
-                  <i className={`bi ${icon}`} aria-hidden="true"></i>
-                </a>
-              ))}
             </div>
-          </div>
-          <div className="py-5">
-            <h2 className="footer-title">Contact</h2>
-            <address className="is-size-5">
-              <div className="py-2">
-                <i className="bi bi-geo mr-2" aria-hidden="true"></i>
-                {ADDRESS.street}, {ADDRESS.postalCode} {ADDRESS.city}
-              </div>
-              <div className="py-2">
-                <i className="bi bi-telephone mr-2" aria-hidden="true"></i>
-                <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
-              </div>
-              <div className="py-2">
-                <i className="bi bi-envelope mr-2" aria-hidden="true"></i>
-                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              </div>
-            </address>
-          </div>
-          <div className="py-5">
-            <h2 className="footer-title">Openingstijden</h2>
-            <div className="is-size-5">
-              <div className="opening-hours">
-                <div>Maandag - Vrijdag | 08:00 - 18:00</div>
-                <div className="opening-hours-break">
-                  Gesloten tijdens lunchpauze:
-                  <strong> 12:15 - 13:00</strong>
+            <div className="py-5">
+              <h2 className="footer-title">Contact</h2>
+              <address className="is-size-5">
+                <div className="py-2">
+                  <i className="bi bi-geo mr-2" aria-hidden="true"></i>
+                  {ADDRESS.street}, {ADDRESS.postalCode} {ADDRESS.city}
                 </div>
+                <div className="py-2">
+                  <i className="bi bi-telephone mr-2" aria-hidden="true"></i>
+                  <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+                </div>
+                <div className="py-2">
+                  <i className="bi bi-envelope mr-2" aria-hidden="true"></i>
+                  <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                </div>
+              </address>
+            </div>
+          </div>
+          <div className="column">
+            <div className="py-5">
+              <h2 className="footer-title">Openingstijden</h2>
+              <OpeningHours />
+            </div>
+            <div className="py-5">
+              <h2 className="footer-title">Wij werken samen met</h2>
+              <div className="partner-grid">
+                {partners.map((partner) => (
+                  <div key={partner.src} className="partner-logo">
+                    <Image
+                      src={partner.src}
+                      alt={partner.alt}
+                      width={partner.width}
+                      height={partner.height}
+                      sizes="(max-width: 768px) 25vw, 150px"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
-      </div>
-      <div className="content has-text-centered">
-        &copy; garagevanriel.nl {new Date().getFullYear()}
-        <nav className="legal-links" aria-label="Juridische informatie">
-          {legalLinks.map(({ href, label }) => (
-            <a key={href} href={href} target="_blank" rel="noopener noreferrer">
-              {label}
-            </a>
-          ))}
-        </nav>
+        <div className="content has-text-centered">
+          &copy; garagevanriel.nl {new Date().getFullYear()}
+          <nav className="legal-links" aria-label="Juridische informatie">
+            {legalLinks.map(({ href, label }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
       </div>
     </footer>
   );

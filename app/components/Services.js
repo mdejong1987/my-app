@@ -55,8 +55,8 @@ const services = [
 ];
 
 const MOBILE_QUERY = "(max-width: 768px)";
-const PAGE_SIZE_DESKTOP = 6;
-const PAGE_SIZE_MOBILE = 2;
+const PAGE_SIZE_DESKTOP = 3;
+const PAGE_SIZE_MOBILE = 1;
 
 export default function ServicesSection() {
   const containerRef = useRef(null);
@@ -97,6 +97,28 @@ export default function ServicesSection() {
     setCurrentPage((page) => (page + direction + pageCount) % pageCount);
   };
 
+  // Swipe: alleen horizontale vegen boven de drempel tellen,
+  // zodat verticaal scrollen van de pagina gewoon blijft werken.
+  const touchStart = useRef(null);
+  const SWIPE_THRESHOLD = 50;
+
+  const handleTouchStart = (event) => {
+    const touch = event.touches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (event) => {
+    if (!touchStart.current || pageCount <= 1) return;
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - touchStart.current.x;
+    const deltaY = touch.clientY - touchStart.current.y;
+    touchStart.current = null;
+
+    if (Math.abs(deltaX) > SWIPE_THRESHOLD && Math.abs(deltaX) > Math.abs(deltaY)) {
+      goToPage(deltaX < 0 ? 1 : -1);
+    }
+  };
+
   const visibleServices = services.slice(
     currentPage * pageSize,
     (currentPage + 1) * pageSize,
@@ -134,11 +156,18 @@ export default function ServicesSection() {
           )}
         </div>
 
-        <div ref={pageRef} className="columns is-multiline" aria-live="polite">
+        <div
+          ref={pageRef}
+          className="columns is-multiline"
+          aria-live="polite"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          style={{ touchAction: "pan-y" }}
+        >
           {visibleServices.map((service) => (
             <div
               key={service.title}
-              className="column is-half-tablet is-one-third-desktop"
+              className="column is-one-third-tablet"
             >
               <div className="card">
                 <div className="card-content">
