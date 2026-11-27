@@ -35,7 +35,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="nl" className={`has-navbar-fixed-top ${oswald.variable}`}>
+    <html lang="nl" className={oswald.variable}>
       <body>
         <header>
           <Navigation />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -14,9 +14,24 @@ const navItems = [
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
+// Bovenaan de pagina zweeft de navigatie als afgeronde balk;
+// na SCROLL_THRESHOLD pixels scrollen wordt hij weer full width.
+const SCROLL_THRESHOLD = 40;
+const subscribeToScroll = (callback) => {
+  window.addEventListener("scroll", callback, { passive: true });
+  return () => window.removeEventListener("scroll", callback);
+};
+const getIsScrolled = () => window.scrollY > SCROLL_THRESHOLD;
+const getIsScrolledOnServer = () => false;
+
 export default function Navigation() {
   const menuRef = useRef(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const isScrolled = useSyncExternalStore(
+    subscribeToScroll,
+    getIsScrolled,
+    getIsScrolledOnServer,
+  );
 
   const openMenu = () => {
     setIsMenuOpen(true);
@@ -68,7 +83,9 @@ export default function Navigation() {
 
   return (
     <nav
-      className="navbar is-fixed-top py-3 has-shadow"
+      className={`navbar is-fixed-top py-3 site-nav${
+        isScrolled ? " is-scrolled" : ""
+      }`}
       aria-label="Hoofdnavigatie"
     >
       <div className="container">
