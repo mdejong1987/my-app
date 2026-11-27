@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0184c8"/><stop offset="1" stop-color="#006da6"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <g fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="10" stroke-linejoin="round">
+    <rect x="340" y="140" width="120" height="90" rx="10"/>
+    <circle cx="375" cy="170" r="12"/>
+    <path d="M345 225l40-35 30 25 20-15 25 25"/>
+  </g>
+  <text x="400" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#fff">Remmen</text>
+  <text x="400" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#fff" fill-opacity="0.7">Afbeelding volgt</text>
+</svg>

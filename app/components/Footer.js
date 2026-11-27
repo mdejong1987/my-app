@@ -48,9 +48,9 @@ const partners = [
 ];
 
 const legalLinks = [
-  { href: "/privacyverklaring.pdf", label: "Privacyverklaring" },
-  { href: "/wettelijke-garantie.pdf", label: "Wettelijke garantie" },
-  { href: "/algemene-voorwaarden.pdf", label: "Algemene voorwaarden" },
+  { href: "docs/privacy-verklaring.pdf", label: "Privacyverklaring" },
+  { href: "docs/wettelijke-garantie.png", label: "Wettelijke garantie" },
+  { href: "docs/algemene-voorwaarden.pdf", label: "Algemene voorwaarden" },
 ];
 
 export default function Footer() {
@@ -62,9 +62,9 @@ export default function Footer() {
             <div className="py-5">
               <h2 className="footer-title">Garage van Riel</h2>
               <p className="is-size-5">
-                Sinds 1913 uw vertrouwde universele autobedrijf. Eerlijke service,
-                persoonlijk contact en een klantvriendelijke aanpak voor alle
-                merken.
+                Sinds 1913 uw vertrouwde universele autobedrijf. Eerlijke
+                service, persoonlijk contact en een klantvriendelijke aanpak
+                voor alle merken.
               </p>
               <div className="social-links">
                 {SOCIAL_LINKS.map(({ href, label, icon }) => (
@@ -126,7 +126,12 @@ export default function Footer() {
           &copy; garagevanriel.nl {new Date().getFullYear()}
           <nav className="legal-links" aria-label="Juridische informatie">
             {legalLinks.map(({ href, label }) => (
-              <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {label}
               </a>
             ))}

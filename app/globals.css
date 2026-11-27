@@ -172,6 +172,7 @@ address {
   font-weight: 700;
   color: #fff;
   background: var(--brand-primary);
+  border-radius: 12px;
   border-top-color: transparent;
 }
 
@@ -218,6 +219,21 @@ address {
   background: #fff3e0;
   border-left: 4px solid #e8890c;
   border-radius: 6px;
+}
+
+/* Gesloten (buiten openingstijden of in het weekend): grijs i.p.v. blauw. */
+.footer .opening-hours-row.is-today.is-closed {
+  background: #5a5f66;
+}
+
+.footer .opening-hours-row.is-closed .opening-hours-badge {
+  color: #5a5f66;
+}
+
+.footer .opening-hours-break.is-active.is-closed {
+  color: #363a40;
+  background: #eceef1;
+  border-left-color: #5a5f66;
 }
 
 .legal-links {
@@ -374,8 +390,30 @@ address {
       0 0 0 1px rgba(10, 10, 10, 0.05);
   }
 
-  .service-icon {
-    font-size: 4rem;
+  /* Alle pagina's in dezelfde grid-cel: de hoogte is die van de hoogste
+     pagina, en de kaarten rekken mee, dus niets verspringt bij bladeren. */
+  .services-pages {
+    display: grid;
+  }
+
+  .services-page {
+    grid-area: 1 / 1;
+    /* Bulma zet .columns op mobiel op block; flex nodig zodat de kaart meerekt. */
+    display: flex;
+    visibility: hidden;
+  }
+
+  .services-page.is-active {
+    visibility: visible;
+  }
+
+  .card-image {
+    overflow: hidden;
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+
+  .service-image {
+    object-fit: cover;
   }
 }
 
