@@ -6,6 +6,7 @@ import Navigation from "./components/Navigation";
 import Hero from "./components/Hero";
 import Footer from "./components/Footer";
 import BackToTopButton from "./components/BackToTopButton";
+import ScrollReveal from "./components/ScrollReveal";
 import { BUSINESS_NAME, SITE_URL } from "./lib/contact";
 
 const oswald = Oswald({
@@ -46,6 +47,7 @@ export default function RootLayout({ children }) {
 
         <BackToTopButton />
         <Footer />
+        <ScrollReveal />
       </body>
     </html>
   );
