@@ -2,10 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(useGSAP);
 
 const services = [
   {
@@ -64,128 +60,166 @@ const services = [
   },
 ];
 
-const MOBILE_QUERY = "(max-width: 768px)";
-const PAGE_SIZE_DESKTOP = 3;
-const PAGE_SIZE_MOBILE = 1;
+
+const AUTOPLAY_DELAY = 5000; // ms per kaart
+const SWIPE_THRESHOLD = 50; // px
+
+// De lijst staat twee keer achter elkaar in de track. Zo staan er rechts
+// altijd kaarten "buiten beeld", en kan de slider oneindig doorlopen:
+// na de laatste kaart schuiven we door naar de kopie van de eerste en
+// springen daarna onzichtbaar terug naar het origineel.
+const slides = [...services, ...services];
+const count = services.length;
+
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function ServicesSection() {
-  const containerRef = useRef(null);
-  const pageRef = useRef(null);
-  const [currentPage, setCurrentPage] = useState(0);
-  const [pageSize, setPageSize] = useState(PAGE_SIZE_DESKTOP);
-  const pageCount = Math.ceil(services.length / pageSize);
+  const [index, setIndex] = useState(0);
+  // false = verschuiven zonder animatie (voor de onzichtbare sprong).
+  const [isAnimated, setIsAnimated] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStart = useRef(null);
 
-  // matchMedia vuurt alleen bij het passeren van het breakpoint,
-  // i.p.v. bij elke pixel resize.
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(MOBILE_QUERY);
-    const update = () => {
-      setPageSize(mediaQuery.matches ? PAGE_SIZE_MOBILE : PAGE_SIZE_DESKTOP);
-      setCurrentPage(0);
-    };
-
-    update();
-    mediaQuery.addEventListener("change", update);
-    return () => mediaQuery.removeEventListener("change", update);
-  }, []);
-
-  useGSAP(
-    () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-      }
-      gsap.fromTo(
-        pageRef.current,
-        { opacity: 0, x: 16 },
-        { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" },
-      );
-    },
-    { scope: containerRef, dependencies: [currentPage, pageSize] },
-  );
-
-  const goToPage = (direction) => {
-    setCurrentPage((page) => (page + direction + pageCount) % pageCount);
+  const goNext = () => {
+    setIsAnimated(true);
+    setIndex((current) => Math.min(current + 1, slides.length - 1));
   };
+
+  const goPrev = () => {
+    if (index === 0) {
+      // Eerst onzichtbaar naar de kopie springen, dan één terug animeren.
+      setIsAnimated(false);
+      setIndex(count);
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          setIsAnimated(true);
+          setIndex(count - 1);
+        }),
+      );
+      return;
+    }
+    setIsAnimated(true);
+    setIndex((current) => current - 1);
+  };
+
+  const goTo = (target) => {
+    setIsAnimated(true);
+    setIndex(target);
+  };
+
+  // Aangekomen op een kopie: onzichtbaar terug naar het origineel.
+  const handleTransitionEnd = (event) => {
+    if (event.target !== event.currentTarget) return;
+    if (index >= count) {
+      setIsAnimated(false);
+      setIndex(index - count);
+    }
+  };
+
+  // Na een sprong zonder animatie de animatie weer aanzetten.
+  useEffect(() => {
+    if (isAnimated) return;
+    const frame = requestAnimationFrame(() => setIsAnimated(true));
+    return () => cancelAnimationFrame(frame);
+  }, [isAnimated]);
+
+  // Zonder animatie (reduced motion) is er geen transitionend: direct terug.
+  useEffect(() => {
+    if (index < count || !prefersReducedMotion()) return;
+    const frame = requestAnimationFrame(() => {
+      setIsAnimated(false);
+      setIndex((current) => current - count);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [index]);
+
+  // Automatisch doorlopen. Een nieuwe timer per kaart, dus na klikken of
+  // swipen begint de wachttijd opnieuw. Pauzeert bij hover of focus en staat
+  // uit voor bezoekers die minder beweging willen.
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion()) return;
+    const timer = setTimeout(() => {
+      setIsAnimated(true);
+      setIndex((current) => Math.min(current + 1, slides.length - 1));
+    }, AUTOPLAY_DELAY);
+    return () => clearTimeout(timer);
+  }, [index, isPaused]);
 
   // Swipe: alleen horizontale vegen boven de drempel tellen,
   // zodat verticaal scrollen van de pagina gewoon blijft werken.
-  const touchStart = useRef(null);
-  const SWIPE_THRESHOLD = 50;
-
   const handleTouchStart = (event) => {
     const touch = event.touches[0];
     touchStart.current = { x: touch.clientX, y: touch.clientY };
   };
 
   const handleTouchEnd = (event) => {
-    if (!touchStart.current || pageCount <= 1) return;
+    if (!touchStart.current) return;
     const touch = event.changedTouches[0];
     const deltaX = touch.clientX - touchStart.current.x;
     const deltaY = touch.clientY - touchStart.current.y;
     touchStart.current = null;
 
     if (Math.abs(deltaX) > SWIPE_THRESHOLD && Math.abs(deltaX) > Math.abs(deltaY)) {
-      goToPage(deltaX < 0 ? 1 : -1);
+      if (deltaX < 0) goNext();
+      else goPrev();
     }
   };
 
-  // Alle pagina's worden gerenderd en op elkaar gestapeld (zie .services-pages).
-  // Zo is de hoogte altijd die van de hoogste pagina en verspringt niets.
-  const pages = Array.from({ length: pageCount }, (_, index) =>
-    services.slice(index * pageSize, (index + 1) * pageSize),
-  );
+  const activeDot = index % count;
 
   return (
     <section
       id="services"
       className="section content-main content-main--services"
-      ref={containerRef}
     >
       <div className="content container">
-        <div className="is-flex is-justify-content-space-between is-align-items-center mb-5">
-          <h2 className="section-title mb-0">Diensten</h2>
+        <div className="columns is-variable is-6 is-vcentered">
+          {/* Vaste tekstkolom links; alleen de kaarten rechts schuiven. */}
+          <div className="column is-4-desktop services-intro">
+            <h2 className="section-title">Diensten</h2>
+            <p className="services-intro__text">
+              Van APK en onderhoud tot banden, airco en EV-service: bij ons is
+              uw auto in vertrouwde handen. Wij werken aan alle merken en
+              leggen altijd eerlijk uit wat er nodig is. Benieuwd wat wij voor
+              u kunnen betekenen? Neem gerust contact met ons op.
+            </p>
+            <a href="#contact" className="services-intro__button">
+              Maak een afspraak
+              <span className="services-intro__button-icon" aria-hidden="true">
+                <i className="bi bi-arrow-right"></i>
+              </span>
+            </a>
+          </div>
 
-          {pageCount > 1 && (
-            <div className="buttons">
-              <button
-                type="button"
-                className="button is-outlined is-dark"
-                onClick={() => goToPage(-1)}
-                aria-label="Vorige pagina met services"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                className="button is-outlined is-dark"
-                onClick={() => goToPage(1)}
-                aria-label="Volgende pagina met services"
-              >
-                →
-              </button>
-            </div>
-          )}
-        </div>
-
-        <div
-          className="services-pages"
-          aria-live="polite"
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          style={{ touchAction: "pan-y" }}
-        >
-          {pages.map((pageServices, index) => {
-            const isActive = index === currentPage;
-            return (
+          <div
+            className="column is-8-desktop services-slider"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Onze diensten"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onFocus={() => setIsPaused(true)}
+            onBlur={() => setIsPaused(false)}
+          >
+            {/* Links afgekapt, rechts loopt de track door tot de schermrand. */}
+            <div
+              className="services-viewport"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
               <div
-                key={index}
-                ref={isActive ? pageRef : undefined}
-                className={`columns services-page${isActive ? " is-active" : ""}`}
-                aria-hidden={!isActive}
-                inert={!isActive}
+                className={`services-track${isAnimated ? "" : " no-transition"}`}
+                style={{ "--index": index }}
+                onTransitionEnd={handleTransitionEnd}
+                aria-live={isPaused ? "polite" : "off"}
               >
-                {pageServices.map((service) => (
-                  <div key={service.title} className="column is-one-third-tablet">
+                {slides.map((service, slideIndex) => (
+                  <div
+                    key={slideIndex}
+                    className="services-slide"
+                    aria-hidden={slideIndex >= count ? true : undefined}
+                  >
                     <div className="card">
                       <div className="card-image">
                         <figure className="image is-16by9">
@@ -193,7 +227,7 @@ export default function ServicesSection() {
                             src={service.image}
                             alt=""
                             fill
-                            sizes="(max-width: 768px) 100vw, 400px"
+                            sizes="(max-width: 768px) 90vw, 380px"
                             className="service-image"
                           />
                         </figure>
@@ -206,8 +240,23 @@ export default function ServicesSection() {
                   </div>
                 ))}
               </div>
-            );
-          })}
+            </div>
+
+            <div className="services-dots">
+              {services.map((service, dotIndex) => (
+                <button
+                  key={service.title}
+                  type="button"
+                  className={`services-dot${
+                    dotIndex === activeDot ? " is-active" : ""
+                  }`}
+                  onClick={() => goTo(dotIndex)}
+                  aria-label={`Toon ${service.title}`}
+                  aria-current={dotIndex === activeDot ? "true" : undefined}
+                ></button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

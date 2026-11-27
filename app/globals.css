@@ -67,10 +67,18 @@ address {
   }
 }
 
-.content-main--services,
 .content-main--numbers,
 .content-main--cta {
   background-color: var(--surface-muted);
+}
+
+/* Diensten: blauw verloop in de huisstijl, met witte kaarten erop. */
+.content-main--services {
+  background: linear-gradient(
+    120deg,
+    var(--brand-primary-dark) 0%,
+    #00527d 100%
+  );
 }
 
 /* Typografie: één schaal voor alle secties, schaalt mee op mobiel. */
@@ -390,21 +398,157 @@ address {
       0 0 0 1px rgba(10, 10, 10, 0.05);
   }
 
-  /* Alle pagina's in dezelfde grid-cel: de hoogte is die van de hoogste
-     pagina, en de kaarten rekken mee, dus niets verspringt bij bladeren. */
-  .services-pages {
-    display: grid;
+  /* Tekstkolom links (titel, intro, knop, pijltjes) op blauwe achtergrond. */
+  .services-intro {
+    /* .column staat hier op flex (voor even hoge kaarten); de intro niet. */
+    display: block;
+    color: #fff;
   }
 
-  .services-page {
-    grid-area: 1 / 1;
-    /* Bulma zet .columns op mobiel op block; flex nodig zodat de kaart meerekt. */
+  .services-intro .section-title {
+    color: #fff;
+  }
+
+  .services-intro__text {
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+
+  .services-intro__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1rem;
+    padding: 0.85rem 0.85rem 0.85rem 1.75rem;
+    font-family: var(--font-oswald), sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+    background: #14171a;
+    border-radius: 999px;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .services-intro__button:hover,
+  .services-intro__button:focus-visible {
+    color: #fff;
+    background: #000;
+    transform: translateY(-2px);
+  }
+
+  .services-intro__button-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+  }
+
+  /* Rechterkolom: kaarten met daaronder de bolletjes. */
+  .services-slider {
+    flex-direction: column;
+  }
+
+  .services-dots {
     display: flex;
-    visibility: hidden;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-top: 1.5rem;
   }
 
-  .services-page.is-active {
-    visibility: visible;
+  /* Grote klikbare knop, klein zichtbaar bolletje (via ::before). */
+  .services-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+    border: 0;
+  }
+
+  .services-dot::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transition:
+      width 0.2s ease,
+      height 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .services-dot:hover::before {
+    background: #fff;
+  }
+
+  .services-dot.is-active::before {
+    width: 12px;
+    height: 12px;
+    background: transparent;
+    box-shadow: inset 0 0 0 2px #fff;
+  }
+
+  .services-dot:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    border-radius: 50%;
+  }
+
+  /* Slider: kaarten lopen rechts door tot de rand van het scherm.
+     De sectie heeft overflow: hidden, dus daar wordt afgekapt. Links knippen
+     we af op de kolomrand, zodat weggeschoven kaarten niet over de tekst
+     schuiven. Boven/onder ruimte laten voor de schaduw van de kaarten. */
+  .services-viewport {
+    --per-view: 1.15;
+    --gap: 1.5rem;
+    width: 100%;
+    clip-path: inset(-2rem -100vw -2rem 0);
+    touch-action: pan-y;
+  }
+
+  @media screen and (min-width: 769px) {
+    .services-viewport {
+      --per-view: 2;
+    }
+  }
+
+  .services-track {
+    display: flex;
+    gap: var(--gap);
+    /* Eén stap = één kaart + de tussenruimte. */
+    transform: translateX(
+      calc(var(--index) * -1 * (100% + var(--gap)) / var(--per-view))
+    );
+    transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .services-track.no-transition {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .services-track {
+      transition: none;
+    }
+  }
+
+  /* Alle kaarten even breed; flex rekt ze even hoog. */
+  .services-slide {
+    display: flex;
+    flex: 0 0
+      calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
   }
 
   .card-image {
