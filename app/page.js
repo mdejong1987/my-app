@@ -1,6 +1,7 @@
 import GoogleReviews from "@/app/components/GoogleReviews";
 import CompanyStats from "@/app/components/CompanyStats";
 import Services from "@/app/components/Services";
+import Team from "@/app/components/Team";
 import Faq from "@/app/components/Faq";
 import Image from "next/image";
 import {
@@ -113,6 +114,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <Team />
 
       <Services />
 

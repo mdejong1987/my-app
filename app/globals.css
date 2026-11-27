@@ -68,8 +68,62 @@ address {
 }
 
 .content-main--numbers,
+.content-main--team,
 .content-main--cta {
   background-color: var(--surface-muted);
+}
+
+/* Ons team: compacte ronde foto's met naam en functie eronder. */
+.team-member {
+  text-align: center;
+}
+
+.content-main--team .team-member__photo {
+  position: relative;
+  width: 140px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto 1rem;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(10, 10, 10, 0.12);
+}
+
+.team-member__image {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.team-member:hover .team-member__image {
+  transform: scale(1.06);
+}
+
+.content-main--team .team-member__name {
+  margin: 0 0 0.15rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--brand-primary);
+  text-transform: uppercase;
+}
+
+.content-main--team .team-member__role {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #4a4a4a;
+}
+
+@media screen and (max-width: 768px) {
+  .content-main--team .team-member__photo {
+    width: 110px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-member__image {
+    transition: none;
+  }
 }
 
 /* Diensten: blauw verloop in de huisstijl, met witte kaarten erop. */
