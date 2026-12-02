@@ -93,7 +93,7 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`navbar is-fixed-top py-3 site-nav${
+      className={`navbar is-fixed-top site-nav${
         isScrolled ? " is-scrolled" : ""
       }`}
       aria-label="Hoofdnavigatie"
