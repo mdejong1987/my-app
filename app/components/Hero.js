@@ -23,6 +23,10 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      <a className="video-banner__scroll" href="#main">
+        <span className="video-banner__scroll-label">Ontdek meer</span>
+        <i className="bi bi-chevron-down" aria-hidden="true"></i>
+      </a>
     </div>
   );
 }

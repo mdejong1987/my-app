@@ -379,9 +379,13 @@ address {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 80vh;
+  min-height: 100vh;
+  /* svh: op mobiel niet hoger dan het zichtbare deel (adresbalk meegerekend). */
+  min-height: 100svh;
   /* De navigatie ligt over de video heen; ruimte zodat de tekst er niet onder valt. */
   padding-top: 7rem;
+  /* Ruimte onderin voor de scroll-indicator. */
+  padding-bottom: 6rem;
   overflow: hidden;
   /* Donkere achtergrond tot de video geladen is (of als hij niet afspeelt). */
   background-color: #1d2b34;
@@ -423,6 +427,44 @@ address {
     &:hover,
     &:focus-visible {
       background: rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  .video-banner__scroll {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0.85;
+    transform: translateX(-50%);
+    transition: opacity 0.2s ease;
+
+    i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      font-size: 1.25rem;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      animation: video-banner-bounce 2s ease-in-out infinite;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+      opacity: 1;
     }
   }
 
@@ -471,6 +513,22 @@ address {
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       transform: translateY(-2px);
     }
+  }
+}
+
+@keyframes video-banner-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-banner .video-banner__scroll i {
+    animation: none;
   }
 }
 
