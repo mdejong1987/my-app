@@ -21,7 +21,7 @@ export default function BackToTopButton() {
   return (
     <button
       type="button"
-      className={`back-to-top button is-primary is-rounded ${
+      className={`back-to-top button is-rounded ${
         isVisible ? "is-visible" : ""
       }`}
       onClick={handleClick}

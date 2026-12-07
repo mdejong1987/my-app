@@ -149,6 +149,16 @@ export default function Footer() {
               </a>
             ))}
           </nav>
+          <p className="site-credit">
+            Website gemaakt door{" "}
+            <a
+              href="https://dejongmichael.nl"
+              target="_blank"
+              rel="noopener"
+            >
+              Michael de Jong
+            </a>
+          </p>
         </div>
       </div>
     </footer>

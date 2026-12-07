@@ -356,6 +356,142 @@ address {
   }
 }
 
+.site-credit {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  opacity: 0.6;
+
+  a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--brand-primary);
+    text-decoration: underline;
+  }
+}
+
+/* Contactformulier (Netlify Forms) onder de bel-knop. */
+.contact-form-wrapper {
+  max-width: 720px;
+  margin: 2.5rem auto 0;
+}
+
+.contact-form__divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  color: #4a4a4a;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.12);
+  }
+}
+
+.contact-form {
+  position: relative;
+  padding: 2rem;
+  text-align: left;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow:
+    0 8px 16px rgba(10, 10, 10, 0.1),
+    0 0 0 1px rgba(10, 10, 10, 0.05);
+
+  .label {
+    font-family: var(--font-oswald), sans-serif;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .input,
+  .textarea {
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  .input:focus,
+  .textarea:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(1, 132, 200, 0.2);
+  }
+
+  .control.has-icons-left .input:focus ~ .icon {
+    color: var(--brand-primary);
+  }
+
+  .textarea {
+    min-height: 8rem;
+    resize: vertical;
+  }
+}
+
+/* Honeypot tegen spam: buiten beeld, maar niet display:none. */
+.contact-form__honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+.contact-form__privacy {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.875rem;
+  color: #4a4a4a;
+}
+
+.contact-form .contact-form__submit {
+  font-size: 1.25rem;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+  }
+}
+
+.contact-form__message {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  text-align: left;
+  border-left: 4px solid;
+  border-radius: 6px;
+
+  &.is-success {
+    padding: 1.25rem 1.5rem;
+    color: #0b5a2e;
+    background: #e8f6ee;
+    border-color: #1f9d55;
+  }
+
+  &.is-error {
+    color: #8a1c1c;
+    background: #fdecec;
+    border-color: #d64545;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .contact-form {
+    padding: 1.25rem;
+  }
+
+  .contact-form .contact-form__submit {
+    width: 100%;
+  }
+}
+
 .phone-cta-button {
   max-width: 100%;
   padding: 1rem 1.25rem;
@@ -772,6 +908,9 @@ address {
   width: 3.25rem;
   height: 3.25rem;
   z-index: 40;
+  color: #fff;
+  background-color: var(--brand-primary);
+  border: 2px solid var(--brand-primary);
   opacity: 0;
   visibility: hidden;
   transform: translateY(16px) scale(0.9);
@@ -779,7 +918,16 @@ address {
   transition:
     opacity 0.25s ease,
     transform 0.25s ease,
-    visibility 0.25s ease;
+    visibility 0.25s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  color: #fff;
+  background-color: var(--brand-primary-dark);
+  border-color: var(--brand-primary-dark);
 }
 
 .back-to-top.is-visible {

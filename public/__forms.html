@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Formulieren</title>
+  </head>
+  <body>
+    <!--
+      Alleen voor Netlify Forms: Netlify leest dit bestand bij het deployen om
+      het formulier "contact" te registreren. Het echte formulier staat in
+      app/components/ContactForm.js en verstuurt naar dit bestand.
+      Velden hier en daar gelijk houden.
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

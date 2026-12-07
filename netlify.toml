@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  # next.config.mjs gebruikt output: "export"; de statische site staat in out/.
+  publish = "out"
+
+# Het formulierbestand hoeft niet in zoekmachines te verschijnen.
+[[headers]]
+  for = "/__forms.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"

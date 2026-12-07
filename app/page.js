@@ -3,6 +3,7 @@ import CompanyStats from "@/app/components/CompanyStats";
 import Services from "@/app/components/Services";
 import Team from "@/app/components/Team";
 import Faq from "@/app/components/Faq";
+import ContactForm from "@/app/components/ContactForm";
 import Image from "next/image";
 import {
   ADDRESS,
@@ -136,6 +137,12 @@ export default async function Home() {
               </span>
               <span>{PHONE_DISPLAY_SHORT}</span>
             </a>
+          </div>
+          <div className="contact-form-wrapper">
+            <p className="contact-form__divider">
+              <span>of stuur ons een bericht</span>
+            </p>
+            <ContactForm />
           </div>
         </div>
       </section>
