@@ -1,5 +1,6 @@
 import Image from "next/image";
 import OpeningHours from "@/app/components/OpeningHours";
+import CookieSettingsButton from "@/app/components/CookieSettingsButton";
 import {
   ADDRESS,
   BUSINESS_NAME,
@@ -148,6 +149,7 @@ export default function Footer() {
                 {label}
               </a>
             ))}
+            <CookieSettingsButton />
           </nav>
           <p className="site-credit">
             Website gemaakt door{" "}

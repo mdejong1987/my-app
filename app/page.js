@@ -138,7 +138,7 @@ export default async function Home() {
               <span>{PHONE_DISPLAY_SHORT}</span>
             </a>
           </div>
-          <div className="contact-form-wrapper">
+          <div id="bericht" className="contact-form-wrapper">
             <p className="contact-form__divider">
               <span>of stuur ons een bericht</span>
             </p>

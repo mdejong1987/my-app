@@ -14,8 +14,8 @@ export default function Hero() {
             met een persoonlijke, eerlijke en transparante aanpak
           </p>
           <div className="video-banner__actions">
-            <a className="button is-large video-banner__button" href="#contact">
-              Maak een afspraak
+            <a className="button is-large video-banner__button" href="#bericht">
+              Stuur ons een bericht
             </a>
             <a className="button is-large video-banner__button" href={PHONE_HREF}>
               Bel ons direct

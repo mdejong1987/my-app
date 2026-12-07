@@ -1,7 +1,6 @@
 [build]
   command = "npm run build"
-  # next.config.mjs gebruikt output: "export"; de statische site staat in out/.
-  publish = "out"
+  # Netlify herkent Next.js en zet de runtime zelf op (geen publish-map nodig).
 
 # Het formulierbestand hoeft niet in zoekmachines te verschijnen.
 [[headers]]

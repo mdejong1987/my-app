@@ -1,6 +1,6 @@
 # Garage van Riel – website
 
-Next.js-site, gebouwd als **statische export** voor shared hosting (Apache).
+Next.js-site, gehost op **Netlify**.
 
 ## Lokaal ontwikkelen
 
@@ -21,18 +21,18 @@ De cijfers tonen dan de vaste terugvalwaarden.
 
 Het websiteadres, de contactgegevens en de socials staan in `app/lib/contact.js`.
 
-## Online zetten
+## Online zetten (Netlify)
 
-```bash
-npm run build    # maakt de map out/
-```
+Netlify bouwt de site automatisch bij elke push naar `main`.
 
-Upload de **inhoud** van `out/` (inclusief het verborgen bestand `.htaccess`)
-naar de webroot (meestal `public_html/`).
+- Zet `GOOGLE_PLACES_API_KEY` en `GOOGLE_PLACE_ID` bij Netlify onder
+  *Site configuration → Environment variables*.
+- Het contactformulier gebruikt Netlify Forms. Inzendingen staan onder *Forms*;
+  stel daar een e-mailmelding in naar het adres van de garage.
+- Beveiligingsheaders en caching staan in `next.config.mjs`.
 
-`.htaccess` regelt de https-redirect, de beveiligingsheaders, caching en de 404-pagina.
+## Google-reviews
 
-## Google-reviews bijwerken
-
-De reviews worden opgehaald tijdens `npm run build`. Wil je nieuwe reviews tonen?
-Bouw dan opnieuw en upload `out/` opnieuw, bijvoorbeeld één keer per maand.
+De reviews en de beoordeling worden één keer per dag automatisch opnieuw
+opgehaald (zie `REVALIDATE_SECONDS` in `app/lib/googleReviews.js`).
+Opnieuw deployen is daarvoor niet nodig.

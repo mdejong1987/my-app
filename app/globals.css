@@ -111,6 +111,26 @@ address {
   background-color: var(--surface-muted);
 }
 
+/* Statistieken: rond icoon in de merkkleur boven elk getal. */
+.company-stat__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  color: var(--brand-primary);
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(1, 132, 200, 0.15);
+}
+
+/* Getal en label als één blok: Bulma's `.content p`-marge (1em van 3rem) is hier te groot. */
+.content-main--numbers .content .title {
+  margin-bottom: 0.5rem;
+}
+
 /* Ons team: compacte ronde foto's met naam en functie eronder. */
 .team-member {
   text-align: center;
@@ -1020,4 +1040,224 @@ address {
 
 .review-cta-button {
   font-size: 1.1rem;
+}
+
+/* Footer: "Cookie-instellingen" is een knop, maar oogt als de andere links. */
+.legal-links__button {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+/* Cookiebanner: witte kaart in de huisstijl, boven de terug-naar-boven-knop. */
+.cookie-consent {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 50;
+  width: min(28rem, calc(100vw - 3rem));
+  max-height: calc(100svh - 3rem);
+  overflow-y: auto;
+  padding: 1.5rem;
+  color: #363636;
+  background-color: #fff;
+  border-top: 4px solid var(--brand-primary);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+}
+
+.cookie-consent__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.cookie-consent__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.35rem;
+  color: var(--brand-primary);
+  background-color: var(--surface-muted);
+  border-radius: 50%;
+}
+
+.cookie-consent__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.cookie-consent__text {
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+
+  a {
+    color: var(--brand-primary);
+    text-decoration: underline;
+  }
+}
+
+.cookie-consent__options {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cookie-consent__option + .cookie-consent__option {
+  margin-top: 0.5rem;
+}
+
+.cookie-switch {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem;
+  cursor: pointer;
+  background-color: var(--surface-muted);
+  border-radius: 8px;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Schuifje: grijs = uit, merkblauw = aan. */
+  .cookie-switch__track {
+    position: relative;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 1.4rem;
+    margin-top: 0.1rem;
+    background-color: #b5b5b5;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+
+    &::after {
+      position: absolute;
+      top: 0.2rem;
+      left: 0.2rem;
+      width: 1rem;
+      height: 1rem;
+      content: "";
+      background-color: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  input:checked + .cookie-switch__track {
+    background-color: var(--brand-primary);
+
+    &::after {
+      transform: translateX(1.1rem);
+    }
+  }
+
+  input:focus-visible + .cookie-switch__track {
+    outline: 2px solid var(--brand-primary-dark);
+    outline-offset: 2px;
+  }
+
+  input:disabled + .cookie-switch__track {
+    opacity: 0.55;
+  }
+
+  &:has(input:disabled) {
+    cursor: default;
+  }
+}
+
+.cookie-switch__label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  line-height: 1.4;
+
+  strong {
+    font-size: 0.95rem;
+  }
+}
+
+.cookie-consent__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.cookie-consent__button {
+  height: auto;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  white-space: normal;
+  color: var(--brand-primary);
+  background-color: #fff;
+  border: 2px solid var(--brand-primary);
+  border-radius: 50px;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    background-color: var(--brand-primary-dark);
+    border-color: var(--brand-primary-dark);
+  }
+
+  &.is-primary-brand {
+    color: #fff;
+    background-color: var(--brand-primary);
+  }
+}
+
+.cookie-consent__settings-link {
+  display: block;
+  margin: 0.75rem auto 0;
+  padding: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #4a4a4a;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--brand-primary-dark);
+  }
+}
+
+@media (max-width: 480px) {
+  .cookie-consent {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: calc(100vw - 1.5rem);
+    padding: 1.25rem;
+  }
+
+  .cookie-consent__actions {
+    grid-template-columns: 1fr;
+  }
 }

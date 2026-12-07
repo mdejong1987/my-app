@@ -1,5 +1,6 @@
 import { Oswald } from "next/font/google";
-import "bulma/css/bulma.min.css";
+// Versie zonder dark mode: kleiner, en de site staat toch vast op licht.
+import "bulma/css/versions/bulma-no-dark-mode.min.css";
 import "bootstrap-icons/font/bootstrap-icons.min.css";
 import "./globals.css";
 import Navigation from "./components/Navigation";
@@ -7,6 +8,7 @@ import Hero from "./components/Hero";
 import Footer from "./components/Footer";
 import BackToTopButton from "./components/BackToTopButton";
 import ScrollReveal from "./components/ScrollReveal";
+import CookieConsent from "./components/CookieConsent";
 import { BUSINESS_NAME, SITE_URL } from "./lib/contact";
 
 const oswald = Oswald({
@@ -38,6 +40,10 @@ export const metadata = {
     title,
     description,
   },
+  // Google Search Console: alleen nodig bij verificatie via HTML-tag (niet via DNS).
+  ...(process.env.GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION.trim() },
+  }),
   robots: {
     index: true,
     follow: true,
@@ -60,6 +66,8 @@ export default function RootLayout({ children }) {
         <a href="#main" className="skip-link">
           Direct naar de inhoud
         </a>
+        {/* Vroeg in de HTML, zodat toetsenbordgebruikers de banner snel bereiken. */}
+        <CookieConsent />
         <header>
           <Navigation />
           <Hero />

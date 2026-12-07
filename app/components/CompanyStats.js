@@ -26,16 +26,24 @@ export default function CompanyStats({ googleRating, googleReviewCount }) {
   const hasGoogleData = googleRating != null && googleReviewCount > 0;
 
   const statistics = [
-    { label: "Jaar ervaring", value: 25, decimals: 0, suffix: "+" },
-    { label: "Auto's onderhouden per jaar", value: 1200, decimals: 0, suffix: "+" },
+    { label: "Jaar ervaring", icon: "bi-award", value: 25, decimals: 0, suffix: "+" },
+    {
+      label: "Auto's onderhouden per jaar",
+      icon: "bi-car-front",
+      value: 1200,
+      decimals: 0,
+      suffix: "+",
+    },
     {
       label: "Google Beoordeling",
+      icon: "bi-star",
       value: hasGoogleData ? googleRating : FALLBACK_RATING,
       decimals: 1,
       suffix: "/5",
     },
     {
       label: "Google Reviews",
+      icon: "bi-chat-quote",
       value: hasGoogleData ? googleReviewCount : FALLBACK_REVIEW_COUNT,
       decimals: 0,
       suffix: hasGoogleData ? "" : "+",
@@ -81,9 +89,12 @@ export default function CompanyStats({ googleRating, googleReviewCount }) {
     >
       <div className="content container">
         <div className="level">
-          {statistics.map(({ label, value, decimals, suffix }, index) => (
+          {statistics.map(({ label, icon, value, decimals, suffix }, index) => (
             <div key={label} className="level-item has-text-centered">
               <div>
+                <span className="company-stat__icon" aria-hidden="true">
+                  <i className={`bi ${icon}`}></i>
+                </span>
                 <p
                   ref={(el) => {
                     valueRefs.current[index] = el;
