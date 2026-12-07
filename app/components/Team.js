@@ -5,44 +5,34 @@ import Image from "next/image";
 // midden (ze worden rond bijgesneden), minstens 300px breed.
 const team = [
   {
-    name: "Alexandra van Riel",
+    name: "Alexandra de Jong- van Riel",
     role: "Eigenaar",
+    image: "/images/team/websitealex.jpg",
+  },
+  {
+    name: "Jelmer Schoenmakers",
+    role: "Technisch Specialist Personenauto's - Chef Werkplaats",
+    image: "/images/team/websitejelmer.jpg",
+  },
+  {
+    name: "Menno Boeren",
+    role: "Eerst Autotechnicus",
+    image: "/images/team/website-menno.jpg",
+  },
+  {
+    name: "Bram Martens",
+    role: "Monteur / Schadehersteller",
+    image: "/images/team/websitebram2.jpg",
+  },
+  {
+    name: "Jeroen Dirven",
+    role: "Monteur",
     image: "/images/team/medewerker-1.svg",
   },
   {
-    name: "Naam Achternaam",
-    role: "APK-keurmeester",
-    image: "/images/team/medewerker-2.svg",
-  },
-  {
-    name: "Naam Achternaam",
-    role: "Monteur",
-    image: "/images/team/medewerker-3.svg",
-  },
-  {
-    name: "Naam Achternaam",
-    role: "Receptie & planning",
-    image: "/images/team/medewerker-4.svg",
-  },
-  {
-    name: "Alexandra van Riel",
-    role: "Eigenaar",
-    image: "/images/team/medewerker-1.svg",
-  },
-  {
-    name: "Naam Achternaam",
-    role: "APK-keurmeester",
-    image: "/images/team/medewerker-2.svg",
-  },
-  {
-    name: "Naam Achternaam",
-    role: "Monteur",
-    image: "/images/team/medewerker-3.svg",
-  },
-  {
-    name: "Naam Achternaam",
-    role: "Receptie & planning",
-    image: "/images/team/medewerker-4.svg",
+    name: "Irma Gouverneur",
+    role: "Administratief Medewerkster",
+    image: "/images/team/websiteirma-2.jpg",
   },
 ];
 
