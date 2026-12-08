@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import Icon from "@/app/components/Icon";
 
 // day volgt Date.getDay(): 0 = zondag, 1 = maandag, ...
 // Dagen zonder open/close zijn de hele dag gesloten.
@@ -82,6 +83,23 @@ const getServerSnapshot = () => null;
 
 const BADGES = { open: "Vandaag", lunch: "Lunchpauze", closed: "Gesloten" };
 
+// Kleuren van de rij "vandaag": blauw = open, oranje = lunchpauze (valt direct
+// op dat we even weg zijn), grijs = gesloten.
+const TODAY_ROW = {
+  open: "bg-brand",
+  lunch: "bg-[#e8890c]",
+  closed: "bg-[#5a5f66]",
+};
+const TODAY_BADGE = {
+  open: "text-brand",
+  lunch: "text-[#b86a00]",
+  closed: "text-[#5a5f66]",
+};
+const NOTICE = {
+  lunch: "border-[#e8890c] bg-[#fff3e0] text-[#7a4500]",
+  closed: "border-[#5a5f66] bg-[#eceef1] text-[#363a40]",
+};
+
 export default function OpeningHours() {
   // Op de server geen status (null), op de client de echte:
   // zo blijven server- en client-HTML gelijk bij hydratie.
@@ -96,25 +114,32 @@ export default function OpeningHours() {
   const today = todayValue === null ? null : Number(todayValue);
 
   return (
-    <div className="is-size-5">
-      <ul className="opening-hours">
-        {openingHours.map(({ day, label, open, close }) => {
+    <div className="text-xl">
+      <ul className="max-w-[420px]">
+        {openingHours.map(({ day, label, open, close }, index) => {
           const isToday = day === today;
+          // Scheidingslijn tussen rijen, behalve rond de gekleurde rij van vandaag.
+          const hasDivider =
+            index > 0 && !isToday && openingHours[index - 1].day !== today;
           return (
             <li
               key={day}
-              className={`opening-hours-row${
-                isToday ? ` is-today is-${status}` : ""
-              }`}
+              className={`flex items-center justify-between gap-4 px-3 py-[0.4rem] ${
+                hasDivider ? "border-t border-black/6" : ""
+              } ${isToday ? `rounded-xl font-bold text-white ${TODAY_ROW[status]}` : ""}`}
               aria-current={isToday ? "date" : undefined}
             >
-              <span className="opening-hours-day">
+              <span className="inline-flex items-center">
                 {label}
                 {isToday && (
-                  <span className="opening-hours-badge">{BADGES[status]}</span>
+                  <span
+                    className={`ml-2 rounded-full bg-white px-[0.5em] py-[0.15em] text-[0.7em] leading-[1.2] font-semibold uppercase ${TODAY_BADGE[status]}`}
+                  >
+                    {BADGES[status]}
+                  </span>
                 )}
               </span>
-              <span className="opening-hours-time">
+              <span className="whitespace-nowrap">
                 {open ? `${open} - ${close}` : "Gesloten"}
               </span>
             </li>
@@ -122,24 +147,26 @@ export default function OpeningHours() {
         })}
       </ul>
       <p
-        className={`opening-hours-break${
-          status === "lunch" || status === "closed" ? ` is-active is-${status}` : ""
+        className={`mt-3 max-w-[420px] px-3 text-base ${
+          NOTICE[status]
+            ? `rounded-md border-l-4 py-[0.6rem] font-semibold ${NOTICE[status]}`
+            : ""
         }`}
         role="status"
       >
         {status === "closed" ? (
           <>
-            <i className="bi bi-moon mr-2" aria-hidden="true"></i>
+            <Icon name="moon" className="mr-2" />
             Nu gesloten, we zijn er weer <strong>{nextOpening}</strong>
           </>
         ) : status === "lunch" ? (
           <>
-            <i className="bi bi-cup-hot mr-2" aria-hidden="true"></i>
+            <Icon name="cup-hot" className="mr-2" />
             Nu lunchpauze, vanaf <strong>{LUNCH_END}</strong> zijn we er weer
           </>
         ) : (
           <>
-            <i className="bi bi-cup-hot mr-2" aria-hidden="true"></i>
+            <Icon name="cup-hot" className="mr-2" />
             Gesloten tijdens lunchpauze:{" "}
             <strong>
               {LUNCH_START} - {LUNCH_END}

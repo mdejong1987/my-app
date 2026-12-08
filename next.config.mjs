@@ -47,6 +47,10 @@ const publicAssetCache = {
 };
 
 const nextConfig = {
+  images: {
+    // AVIF is nog kleiner dan WebP; browsers zonder AVIF krijgen WebP.
+    formats: ["image/avif", "image/webp"],
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

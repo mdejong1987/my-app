@@ -4,6 +4,8 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { container, section } from "@/app/lib/ui";
+import Icon from "@/app/components/Icon";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -26,24 +28,24 @@ export default function CompanyStats({ googleRating, googleReviewCount }) {
   const hasGoogleData = googleRating != null && googleReviewCount > 0;
 
   const statistics = [
-    { label: "Jaar ervaring", icon: "bi-award", value: 25, decimals: 0, suffix: "+" },
+    { label: "Jaar ervaring", icon: "award", value: 25, decimals: 0, suffix: "+" },
     {
       label: "Auto's onderhouden per jaar",
-      icon: "bi-car-front",
+      icon: "car-front",
       value: 1200,
       decimals: 0,
       suffix: "+",
     },
     {
       label: "Google Beoordeling",
-      icon: "bi-star",
+      icon: "star",
       value: hasGoogleData ? googleRating : FALLBACK_RATING,
       decimals: 1,
       suffix: "/5",
     },
     {
       label: "Google Reviews",
-      icon: "bi-chat-quote",
+      icon: "chat-quote",
       value: hasGoogleData ? googleReviewCount : FALLBACK_REVIEW_COUNT,
       decimals: 0,
       suffix: hasGoogleData ? "" : "+",
@@ -83,27 +85,31 @@ export default function CompanyStats({ googleRating, googleReviewCount }) {
   );
 
   return (
-    <section
-      ref={containerRef}
-      className="section content-main content-main--numbers"
-    >
-      <div className="content container">
-        <div className="level">
+    <section ref={containerRef} className={`bg-muted ${section}`}>
+      <div className={container}>
+        <div
+          data-reveal
+          className="flex flex-col gap-3 text-center md:flex-row md:items-center md:justify-between"
+        >
           {statistics.map(({ label, icon, value, decimals, suffix }, index) => (
-            <div key={label} className="level-item has-text-centered">
+            <div key={label} className="flex justify-center md:flex-1">
               <div>
-                <span className="company-stat__icon" aria-hidden="true">
-                  <i className={`bi ${icon}`}></i>
+                {/* Rond icoon in de merkkleur boven elk getal. */}
+                <span
+                  className="mb-4 inline-flex size-16 items-center justify-center rounded-full bg-white text-[2rem] text-brand shadow-[0_4px_14px_rgb(1_132_200/0.15)]"
+                  aria-hidden="true"
+                >
+                  <Icon name={icon} />
                 </span>
                 <p
                   ref={(el) => {
                     valueRefs.current[index] = el;
                   }}
-                  className="title is-size-1"
+                  className="mb-2 text-5xl/[1.125] font-extrabold text-ink-strong"
                 >
                   {formatStat(value, decimals, suffix)}
                 </p>
-                <p className="heading is-size-5">{label}</p>
+                <p className="text-xl">{label}</p>
               </div>
             </div>
           ))}

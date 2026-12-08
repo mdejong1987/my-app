@@ -1,4 +1,10 @@
 import Image from "next/image";
+import {
+  container,
+  section,
+  sectionSubtitle,
+  sectionTitle,
+} from "@/app/lib/ui";
 
 // Vervang de placeholders door echte gegevens en foto's.
 // Foto's in public/images/team/, liefst vierkant met het gezicht in het
@@ -38,32 +44,36 @@ const team = [
 
 export default function Team() {
   return (
-    <section id="team" className="section content-main content-main--team">
-      <div className="content container">
-        <h2 className="section-title">Ons team</h2>
-        <p className="section-subtitle">
+    <section id="team" className={`bg-muted ${section}`}>
+      <div className={container}>
+        <h2 data-reveal className={sectionTitle}>
+          Ons team
+        </h2>
+        <p data-reveal className={sectionSubtitle}>
           De mensen die elke dag voor u en uw auto klaarstaan.
         </p>
 
-        <div className="columns is-multiline is-mobile">
+        {/* Compacte ronde foto's met naam en functie eronder. */}
+        <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
           {team.map((member, index) => (
             <div
               key={`${member.role}-${index}`}
-              className="column is-half-mobile is-one-quarter-tablet"
+              data-reveal
+              className="group text-center"
             >
-              <div className="team-member">
-                <figure className="team-member__photo">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    sizes="140px"
-                    className="team-member__image"
-                  />
-                </figure>
-                <h3 className="team-member__name">{member.name}</h3>
-                <p className="team-member__role">{member.role}</p>
-              </div>
+              <figure className="relative mx-auto mb-4 aspect-square w-[110px] max-w-full overflow-hidden rounded-full border-4 border-white shadow-[0_6px_14px_rgb(10_10_10/0.12)] md:w-[140px]">
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  sizes="140px"
+                  className="object-cover transition-transform duration-400 group-hover:scale-106 motion-reduce:transition-none"
+                />
+              </figure>
+              <h3 className="mb-0.5 text-lg/[1.3] text-brand uppercase">
+                {member.name}
+              </h3>
+              <p className="text-[0.95rem] text-[#4a4a4a]">{member.role}</p>
             </div>
           ))}
         </div>

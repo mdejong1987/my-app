@@ -6,14 +6,9 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Blokken die bij het scrollen subtiel omhoog in beeld komen: de directe
-// inhoud van elke sectie en de footer, en losse kolommen binnen een rij.
-const REVEAL_SELECTOR = [
-  ".content-main > .container > :not(.columns)",
-  ".content-main > .container > .columns > .column",
-  ".footer > .container > :not(.columns)",
-  ".footer > .container > .columns > .column",
-].join(", ");
+// Blokken die bij het scrollen subtiel omhoog in beeld komen: alles met een
+// data-reveal-attribuut (koppen, kolommen en kaarten in de secties en footer).
+const REVEAL_SELECTOR = "[data-reveal]";
 
 export default function ScrollReveal() {
   useGSAP(() => {

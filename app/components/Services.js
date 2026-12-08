@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { container, section, sectionTitleLight } from "@/app/lib/ui";
+import Icon from "@/app/components/Icon";
 
 const services = [
   {
@@ -169,31 +171,41 @@ export default function ServicesSection() {
   const activeDot = index % count;
 
   return (
+    // Blauw verloop in de huisstijl, met witte kaarten erop. overflow-hidden
+    // kapt de kaarten af die rechts buiten beeld doorlopen.
     <section
       id="services"
-      className="section content-main content-main--services"
+      className={`relative overflow-hidden bg-linear-120 from-brand-dark to-brand-deep ${section}`}
     >
-      <div className="content container">
-        <div className="columns is-variable is-6 is-vcentered">
+      <div className={container}>
+        <div className="grid items-center gap-12 md:grid-cols-2 lg:grid-cols-3">
           {/* Vaste tekstkolom links; alleen de kaarten rechts schuiven. */}
-          <div className="column is-4-desktop services-intro">
-            <h2 className="section-title">Diensten</h2>
-            <p className="services-intro__text">
+          <div data-reveal className="text-white">
+            <h2 className={sectionTitleLight}>Diensten</h2>
+            <p className="mb-4 text-lg leading-[1.75]">
               Van APK en onderhoud tot banden, airco en EV-service: bij ons is
               uw auto in vertrouwde handen. Wij werken aan alle merken en
               leggen altijd eerlijk uit wat er nodig is. Benieuwd wat wij voor
               u kunnen betekenen? Neem gerust contact met ons op.
             </p>
-            <a href="#contact" className="services-intro__button">
+            <a
+              href="#contact"
+              className="mt-4 inline-flex items-center gap-5 rounded-full bg-[#14171a] py-[0.85rem] pr-[0.85rem] pl-7 font-display text-lg font-semibold text-white uppercase transition duration-200 hover:-translate-y-0.5 hover:bg-black hover:text-white focus-visible:-translate-y-0.5 focus-visible:bg-black"
+            >
               Maak een afspraak
-              <span className="services-intro__button-icon" aria-hidden="true">
-                <i className="bi bi-arrow-right"></i>
+              <span
+                className="inline-flex size-9 items-center justify-center rounded-full bg-white/15"
+                aria-hidden="true"
+              >
+                <Icon name="arrow-right" />
               </span>
             </a>
           </div>
 
+          {/* Rechterkolom: kaarten met daaronder de bolletjes. */}
           <div
-            className="column is-8-desktop services-slider"
+            data-reveal
+            className="flex min-w-0 flex-col lg:col-span-2"
             role="region"
             aria-roledescription="carousel"
             aria-label="Onze diensten"
@@ -202,53 +214,73 @@ export default function ServicesSection() {
             onFocus={() => setIsPaused(true)}
             onBlur={() => setIsPaused(false)}
           >
-            {/* Links afgekapt, rechts loopt de track door tot de schermrand. */}
+            {/* Links afgekapt op de kolomrand, zodat weggeschoven kaarten niet
+                over de tekst schuiven; rechts loopt de track door tot de
+                schermrand. Boven/onder ruimte voor de schaduw van de kaarten.
+                --per-view: aantal zichtbare kaarten. */}
             <div
-              className="services-viewport"
+              className="w-full touch-pan-y [--gap:1.5rem] [--per-view:1.15] [clip-path:inset(-2rem_-100vw_-2rem_0)] md:[--per-view:2]"
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
               <div
-                className={`services-track${isAnimated ? "" : " no-transition"}`}
-                style={{ "--index": index }}
+                className={`flex gap-(--gap) ${
+                  isAnimated
+                    ? "transition-transform duration-600 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none"
+                    : ""
+                }`}
+                // Eén stap = één kaart + de tussenruimte.
+                style={{
+                  transform: `translateX(calc(${index} * -1 * (100% + var(--gap)) / var(--per-view)))`,
+                }}
                 onTransitionEnd={handleTransitionEnd}
                 aria-live={isPaused ? "polite" : "off"}
               >
-                {slides.map((service, slideIndex) => (
+                {slides.map((service, slideIndex) => {
+                  const isCopy = slideIndex >= count;
+                  // Alleen de echte kaarten krijgen een kop; de kopieën voor het
+                  // doorlopen niet, zodat zoekmachines elke dienst één keer zien.
+                  const Title = isCopy ? "p" : "h3";
+                  return (
+                  // Alle kaarten even breed; flex rekt ze even hoog.
                   <div
                     key={slideIndex}
-                    className="services-slide"
-                    aria-hidden={slideIndex >= count ? true : undefined}
+                    className="flex shrink-0 grow-0 basis-[calc((100%-(var(--per-view)-1)*var(--gap))/var(--per-view))]"
+                    aria-hidden={isCopy ? true : undefined}
                   >
-                    <div className="card">
-                      <div className="card-image">
-                        <figure className="image is-16by9">
-                          <Image
-                            src={service.image}
-                            alt=""
-                            fill
-                            sizes="(max-width: 768px) 90vw, 380px"
-                            className="service-image"
-                          />
-                        </figure>
-                      </div>
-                      <div className="card-content">
-                        <h3 className="service-title">{service.title}</h3>
+                    <div className="w-full overflow-hidden rounded-xl bg-white shadow-card">
+                      <figure className="relative aspect-video">
+                        <Image
+                          src={service.image}
+                          alt=""
+                          fill
+                          sizes="(max-width: 768px) 90vw, 380px"
+                          className="object-cover"
+                        />
+                      </figure>
+                      <div className="p-6">
+                        <Title className="mb-3 font-display text-2xl/[1.125] font-semibold text-brand uppercase">
+                          {service.title}
+                        </Title>
                         <p>{service.description}</p>
                       </div>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
-            <div className="services-dots">
+            <div className="mt-6 flex items-center justify-center gap-1">
               {services.map((service, dotIndex) => (
+                // Grote klikbare knop, klein zichtbaar bolletje (via ::before).
                 <button
                   key={service.title}
                   type="button"
-                  className={`services-dot${
-                    dotIndex === activeDot ? " is-active" : ""
+                  className={`inline-flex size-7 items-center justify-center rounded-full before:rounded-full before:transition-all before:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                    dotIndex === activeDot
+                      ? "before:size-3 before:bg-transparent before:shadow-[inset_0_0_0_2px_#fff]"
+                      : "before:size-1.5 before:bg-white/50 hover:before:bg-white"
                   }`}
                   onClick={() => goTo(dotIndex)}
                   aria-label={`Toon ${service.title}`}

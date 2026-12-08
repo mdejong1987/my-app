@@ -15,6 +15,14 @@ import {
   SOCIAL_LINKS,
 } from "@/app/lib/contact";
 import { getGoogleReviews } from "@/app/lib/googleReviews";
+import {
+  container,
+  ctaButton,
+  section,
+  sectionSubtitle,
+  sectionTitle,
+} from "@/app/lib/ui";
+import Icon from "@/app/components/Icon";
 
 // Gestructureerde bedrijfsgegevens voor Google (lokale zoekresultaten / Maps).
 function businessJsonLd(google) {
@@ -68,31 +76,33 @@ export default async function Home() {
         googleReviewCount={google?.total}
       />
 
-      <section id="about" className="section content-main content-main--about">
-        <div className="content container is-medium">
-          <div className="columns is-vcentered">
-            <div className="column is-5">
-              <figure className="image is-3by2">
+      <section id="about" className={section}>
+        <div className={`${container} text-xl`}>
+          <div className="grid items-center gap-6 md:grid-cols-12">
+            <div data-reveal className="md:col-span-5">
+              <figure className="relative aspect-3/2">
                 <Image
                   src="/images/over_ons.jpg"
                   alt="Garagebedrijf Van Riel"
                   fill
                   sizes="(max-width: 768px) 100vw, 40vw"
-                  style={{ objectFit: "contain" }}
+                  className="object-contain"
                 />
               </figure>
             </div>
-            <div className="column is-7">
-              <h2 className="section-title">Over ons</h2>
-              <p>
+            <div data-reveal className="md:col-span-7">
+              <h2 className={sectionTitle}>Over ons</h2>
+              <p className="mb-[1em]">
                 Al sinds 1913 is Garagebedrijf Van Riel een vertrouwd gezicht.
                 Inmiddels staat de vierde generatie aan het roer, met nog steeds
                 dezelfde kernwaarden: eerlijke service, persoonlijk contact en
                 een klantvriendelijke aanpak. Als universeel autobedrijf
                 onderhouden en repareren wij alle merken auto’s.
               </p>
-              <h3 className="is-size-5">Waarom kiezen voor Van Riel?</h3>
-              <ul>
+              <h3 className="mt-[1.3333em] mb-[0.6666em] text-xl/[1.125]">
+                Waarom kiezen voor Van Riel?
+              </h3>
+              <ul className="mt-[1em] ml-[2em] list-outside list-disc space-y-[0.25em]">
                 <li>
                   <strong>Familiebedrijf sinds 1913:</strong> Vier generaties
                   aan ervaring en passie voor het vak.
@@ -123,23 +133,26 @@ export default async function Home() {
 
       <GoogleReviews />
 
-      <section className="section content-main content-main--cta">
-        <div className="content container has-text-centered">
-          <h2 className="section-title">Neem contact op</h2>
-          <p className="section-subtitle">
+      <section className={`bg-muted ${section}`}>
+        <div className={`${container} text-center`}>
+          <h2 data-reveal className={sectionTitle}>
+            Neem contact op
+          </h2>
+          <p data-reveal className={sectionSubtitle}>
             Wilt u een afspraak maken of heeft u direct een vraag? Bel ons
             gerust!
           </p>
-          <div>
-            <a href={PHONE_HREF} className="button phone-cta-button">
-              <span className="icon mr-2" aria-hidden="true">
-                <i className="bi bi-telephone-fill"></i>
-              </span>
+          <div data-reveal>
+            <a
+              href={PHONE_HREF}
+              className={`${ctaButton} text-2xl max-[480px]:text-xl`}
+            >
+              <Icon name="telephone-fill" />
               <span>{PHONE_DISPLAY_SHORT}</span>
             </a>
           </div>
-          <div id="bericht" className="contact-form-wrapper">
-            <p className="contact-form__divider">
+          <div data-reveal id="bericht" className="mx-auto mt-10 max-w-[720px]">
+            <p className="mb-6 flex items-center gap-4 font-display text-lg text-[#4a4a4a] uppercase before:h-px before:flex-1 before:bg-black/12 after:h-px after:flex-1 after:bg-black/12">
               <span>of stuur ons een bericht</span>
             </p>
             <ContactForm />

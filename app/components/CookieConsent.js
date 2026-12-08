@@ -10,6 +10,32 @@ import {
   saveConsent,
   useConsent,
 } from "@/app/lib/cookieConsent";
+import Icon from "@/app/components/Icon";
+
+const consentButton =
+  "inline-flex items-center justify-center rounded-full border-2 border-brand px-4 py-[0.65rem] font-bold transition-colors duration-200 hover:border-brand-dark hover:bg-brand-dark hover:text-white focus-visible:border-brand-dark focus-visible:bg-brand-dark focus-visible:text-white";
+
+// Schuifje: grijs = uit, merkblauw = aan. De echte checkbox is onzichtbaar
+// maar blijft bedienbaar; het schuifje volgt zijn status via "peer".
+function CookieSwitch({ title, description, ...inputProps }) {
+  return (
+    <label className="flex cursor-pointer items-start gap-3 rounded-lg bg-muted p-3 has-disabled:cursor-default">
+      <input
+        type="checkbox"
+        className="peer pointer-events-none absolute opacity-0"
+        {...inputProps}
+      />
+      <span
+        className="relative mt-0.5 h-[1.4rem] w-10 shrink-0 rounded-full bg-[#b5b5b5] transition-colors duration-200 after:absolute after:top-[0.2rem] after:left-[0.2rem] after:size-4 after:rounded-full after:bg-white after:transition-transform after:duration-200 peer-checked:bg-brand peer-checked:after:translate-x-[1.1rem] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-dark peer-disabled:opacity-55"
+        aria-hidden="true"
+      ></span>
+      <span className="flex flex-col text-sm/[1.4]">
+        <strong className="text-[0.95rem]">{title}</strong>
+        <span>{description}</span>
+      </span>
+    </label>
+  );
+}
 
 const allChoices = (value) =>
   Object.fromEntries(CATEGORIES.map(({ key }) => [key, value]));
@@ -87,28 +113,32 @@ export default function CookieConsent() {
     <>
       <TrackingScripts consent={consent} />
       {isOpen && (
+        // Witte kaart in de huisstijl, boven de terug-naar-boven-knop.
         <section
-          className="cookie-consent"
+          className="fixed right-6 bottom-6 z-50 max-h-[calc(100svh-3rem)] w-[min(28rem,calc(100vw-3rem))] overflow-y-auto rounded-xl border-t-4 border-brand bg-white p-6 text-[#363636] shadow-[0_12px_40px_rgb(0_0_0/0.22)] max-[480px]:right-3 max-[480px]:bottom-3 max-[480px]:w-[calc(100vw-1.5rem)] max-[480px]:p-5"
           role="dialog"
           aria-modal="false"
           aria-labelledby={titleId}
           aria-describedby={textId}
         >
-          <div className="cookie-consent__header">
-            <span className="cookie-consent__icon" aria-hidden="true">
-              <i className="bi bi-cookie"></i>
+          <div className="mb-3 flex items-center gap-3">
+            <span
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-muted text-[1.35rem] text-brand"
+              aria-hidden="true"
+            >
+              <Icon name="cookie" />
             </span>
             <h2
               id={titleId}
               ref={titleRef}
               tabIndex={-1}
-              className="cookie-consent__title"
+              className="text-2xl/[1.2] text-inherit uppercase focus:outline-none"
             >
               {showSettings ? "Cookie-instellingen" : "Wij gebruiken cookies"}
             </h2>
           </div>
 
-          <p id={textId} className="cookie-consent__text">
+          <p id={textId} className="mb-4 text-[0.95rem]">
             Met uw toestemming gebruiken we cookies om te zien hoe bezoekers
             onze website gebruiken, zodat we hem kunnen verbeteren. Lees meer
             in onze{" "}
@@ -116,6 +146,7 @@ export default function CookieConsent() {
               href="/docs/privacy-verklaring.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              className="text-brand underline"
             >
               privacyverklaring
             </a>
@@ -123,46 +154,35 @@ export default function CookieConsent() {
           </p>
 
           {showSettings && (
-            <ul className="cookie-consent__options">
-              <li className="cookie-consent__option">
-                <label className="cookie-switch">
-                  <input type="checkbox" checked disabled />
-                  <span className="cookie-switch__track" aria-hidden="true"></span>
-                  <span className="cookie-switch__label">
-                    <strong>Noodzakelijke cookies</strong>
-                    <span>
-                      Nodig om de website te laten werken en uw keuze te
-                      onthouden. Altijd aan.
-                    </span>
-                  </span>
-                </label>
+            <ul className="mb-5 space-y-2">
+              <li>
+                <CookieSwitch
+                  title="Noodzakelijke cookies"
+                  description="Nodig om de website te laten werken en uw keuze te onthouden. Altijd aan."
+                  checked
+                  disabled
+                />
               </li>
               {CATEGORIES.map(({ key, title, description }) => (
-                <li key={key} className="cookie-consent__option">
-                  <label className="cookie-switch">
-                    <input
-                      type="checkbox"
-                      checked={choices[key]}
-                      onChange={(event) =>
-                        setChoices({ ...choices, [key]: event.target.checked })
-                      }
-                    />
-                    <span className="cookie-switch__track" aria-hidden="true"></span>
-                    <span className="cookie-switch__label">
-                      <strong>{title}</strong>
-                      <span>{description}</span>
-                    </span>
-                  </label>
+                <li key={key}>
+                  <CookieSwitch
+                    title={title}
+                    description={description}
+                    checked={choices[key]}
+                    onChange={(event) =>
+                      setChoices({ ...choices, [key]: event.target.checked })
+                    }
+                  />
                 </li>
               ))}
             </ul>
           )}
 
           {/* Weigeren is even groot en even makkelijk als accepteren (eis van de AP). */}
-          <div className="cookie-consent__actions">
+          <div className="grid grid-cols-2 gap-3 max-[480px]:grid-cols-1">
             <button
               type="button"
-              className="button cookie-consent__button is-primary-brand"
+              className={`${consentButton} bg-brand text-white`}
               onClick={() => decide(allChoices(true))}
             >
               Alles accepteren
@@ -170,7 +190,7 @@ export default function CookieConsent() {
             {showSettings ? (
               <button
                 type="button"
-                className="button cookie-consent__button"
+                className={`${consentButton} bg-white text-brand`}
                 onClick={() => decide(choices)}
               >
                 Keuze opslaan
@@ -178,7 +198,7 @@ export default function CookieConsent() {
             ) : (
               <button
                 type="button"
-                className="button cookie-consent__button"
+                className={`${consentButton} bg-white text-brand`}
                 onClick={() => decide(allChoices(false))}
               >
                 Alleen noodzakelijk
@@ -188,7 +208,7 @@ export default function CookieConsent() {
           {!showSettings && (
             <button
               type="button"
-              className="cookie-consent__settings-link"
+              className="mx-auto mt-3 block text-[0.9rem] text-[#4a4a4a] underline hover:text-brand-dark focus-visible:text-brand-dark"
               onClick={() => {
                 setChoices({ ...allChoices(false), ...readChoices(consent) });
                 setShowSettings(true);

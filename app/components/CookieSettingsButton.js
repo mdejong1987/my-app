@@ -7,7 +7,12 @@ export default function CookieSettingsButton() {
   if (CATEGORIES.length === 0) return null;
 
   return (
-    <button type="button" className="legal-links__button" onClick={openCookieSettings}>
+    // Een knop, maar oogt als de andere juridische links.
+    <button
+      type="button"
+      className="hover:underline focus-visible:underline"
+      onClick={openCookieSettings}
+    >
       Cookie-instellingen
     </button>
   );

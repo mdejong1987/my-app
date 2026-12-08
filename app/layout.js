@@ -1,7 +1,4 @@
 import { Oswald } from "next/font/google";
-// Versie zonder dark mode: kleiner, en de site staat toch vast op licht.
-import "bulma/css/versions/bulma-no-dark-mode.min.css";
-import "bootstrap-icons/font/bootstrap-icons.min.css";
 import "./globals.css";
 import Navigation from "./components/Navigation";
 import Hero from "./components/Hero";
@@ -58,12 +55,18 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    // data-theme="light": Bulma schakelt anders automatisch naar donker
-    // bij dark mode, terwijl de site daar niet op ontworpen is.
-    <html lang="nl" className={oswald.variable} data-theme="light">
+    // scroll-pt: ankers niet onder de vaste navigatie laten vallen.
+    <html
+      lang="nl"
+      className={`${oswald.variable} scroll-pt-[106px] motion-safe:scroll-smooth`}
+    >
       <body>
-        {/* Voor toetsenbord- en schermlezergebruikers: menu overslaan. */}
-        <a href="#main" className="skip-link">
+        {/* Voor toetsenbord- en schermlezergebruikers: menu overslaan.
+            Alleen zichtbaar bij focus met het toetsenbord (Tab). */}
+        <a
+          href="#main"
+          className="fixed top-3 left-3 z-100 -translate-y-[200%] rounded-lg bg-brand-dark px-5 py-3 font-semibold text-white transition-transform duration-200 focus:translate-y-0"
+        >
           Direct naar de inhoud
         </a>
         {/* Vroeg in de HTML, zodat toetsenbordgebruikers de banner snel bereiken. */}

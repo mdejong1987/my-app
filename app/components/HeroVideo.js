@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Icon from "@/app/components/Icon";
 
 const VIDEO_SRC = "/videos/video-banner.mp4";
 
@@ -57,6 +58,7 @@ export default function HeroVideo() {
         playsInline
         preload="none"
         aria-hidden="true"
+        className="absolute inset-0 size-full object-cover"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
@@ -64,14 +66,11 @@ export default function HeroVideo() {
       {isPlaying !== null && (
         <button
           type="button"
-          className="video-banner__toggle"
+          className="absolute right-5 bottom-5 z-3 inline-flex size-11 items-center justify-center rounded-full border-2 border-white/70 bg-black/35 text-xl text-white transition-colors duration-200 hover:bg-black/60 focus-visible:bg-black/60"
           onClick={togglePlayback}
           aria-label={isPlaying ? "Video pauzeren" : "Video afspelen"}
         >
-          <i
-            className={`bi ${isPlaying ? "bi-pause-fill" : "bi-play-fill"}`}
-            aria-hidden="true"
-          ></i>
+          <Icon name={isPlaying ? "pause-fill" : "play-fill"} />
         </button>
       )}
     </>

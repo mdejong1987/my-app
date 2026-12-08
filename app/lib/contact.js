@@ -15,11 +15,11 @@ export const SOCIAL_LINKS = [
   {
     href: "https://www.instagram.com/garage.van.riel.terheijden/",
     label: "Instagram",
-    icon: "bi-instagram",
+    icon: "instagram",
   },
   {
     href: "https://www.facebook.com/garagevanriel/",
     label: "Facebook",
-    icon: "bi-facebook",
+    icon: "facebook",
   },
 ];
