@@ -8,60 +8,59 @@ import Icon from "@/app/components/Icon";
 const services = [
   {
     title: "ACCU's",
-    image: "/images/services/accus.svg",
+    image: "/images/services/services.jpg",
     description:
       "Kapotte accu’s: u heeft er vast al eens mee te maken gehad. Maar wat kunt u doen om het zo lang mogelijk uit te stellen? En wist u dat wij uw accu gratis voor u willen testen?",
   },
   {
     title: "AIRCO",
-    image: "/images/services/airco.svg",
+    image: "/images/services/services.jpg",
     description:
       "Wij bieden zowel service als reparaties aan het aircosysteem van uw auto. Voor het maken van een afspraak of het aanvragen van een prijsopgave kunt u ons bellen of mailen.",
   },
   {
     title: "APK",
-    image: "/images/services/apk.svg",
+    image: "/images/services/services.jpg",
     description:
       "Door onze RDW erkenning mogen wij auto’s, campers en lichte bedrijfswagens (tot 3.500 kilo) keuren. Wat zijn de kosten voor een keuring en hoe zit het nu met die regels en termen?",
   },
   {
     title: "Banden en Wielen",
-    image: "/images/services/banden-en-wielen.svg",
+    image: "/images/services/services.jpg",
     description:
       "Waarom zijn banden zo belangrijk, wat zijn de kosten en voordelen van zomer-, winter- en vierseizoenenbanden? En wist u ook dat u bij ons uw wielen gratis* kunt opslaan?",
   },
   {
     title: "Distributieriem en Ketting",
-    image: "/images/services/distributieriem-en-ketting.svg",
+    image: "/images/services/services.jpg",
     description:
       "Wat is het verschil tussen een distributieriem en ketting en waarom zou ik het vervangen? Hier leggen we uit hoe de vork in de steel steekt en wat u zelf kunt doen of merken aan uw auto.",
   },
   {
     title: "EV & Hybride Specialist",
-    image: "/images/services/ev-hybride.svg",
+    image: "/images/services/services.jpg",
     description:
       "Wij zijn EV- en hybridespecialist, wat betekent dat wij: gecertificeerd zijn, op de hoogte blijven door cursussen te volgen, laadoplossingen en EV private lease aanbieden.",
   },
   {
     title: "Onderhoudsbeurten",
-    image: "/images/services/onderhoudsbeurten.svg",
+    image: "/images/services/services.jpg",
     description:
       "Waarom is onderhoud zo belangrijk en wat is nu het verschil tussen een kleine en grote beurt? En wanneer heeft mijn auto welk onderhoud nodig? Wij zetten het graag voor u op een rij.",
   },
   {
     title: "Pechhulp",
-    image: "/images/services/pechhulp.svg",
+    image: "/images/services/services.jpg",
     description:
       "Staat u met pech in Terheijden of omstreken? Dan komen wij u zo snel mogelijk helpen. En wist u dat u bij ons ook BOVAG Pechhulp kunt afsluiten voor als u verder weg staat in NL of EU?",
   },
   {
     title: "Remmen",
-    image: "/images/services/remmen.svg",
+    image: "/images/services/services.jpg",
     description:
       "Dat remmen belangrijk zijn, weet u. Maar wat doen alle onderdelen precies, waar kunt u op letten en wat als u een geluid hoort bij het remmen? Dit alles leggen wij u graag uit.",
   },
 ];
-
 
 const AUTOPLAY_DELAY = 5000; // ms per kaart
 const SWIPE_THRESHOLD = 50; // px
@@ -162,7 +161,10 @@ export default function ServicesSection() {
     const deltaY = touch.clientY - touchStart.current.y;
     touchStart.current = null;
 
-    if (Math.abs(deltaX) > SWIPE_THRESHOLD && Math.abs(deltaX) > Math.abs(deltaY)) {
+    if (
+      Math.abs(deltaX) > SWIPE_THRESHOLD &&
+      Math.abs(deltaX) > Math.abs(deltaY)
+    ) {
       if (deltaX < 0) goNext();
       else goPrev();
     }
@@ -184,9 +186,9 @@ export default function ServicesSection() {
             <h2 className={sectionTitleLight}>Diensten</h2>
             <p className="mb-4 text-lg leading-[1.75]">
               Van APK en onderhoud tot banden, airco en EV-service: bij ons is
-              uw auto in vertrouwde handen. Wij werken aan alle merken en
-              leggen altijd eerlijk uit wat er nodig is. Benieuwd wat wij voor
-              u kunnen betekenen? Neem gerust contact met ons op.
+              uw auto in vertrouwde handen. Wij werken aan alle merken en leggen
+              altijd eerlijk uit wat er nodig is. Benieuwd wat wij voor u kunnen
+              betekenen? Neem gerust contact met ons op.
             </p>
             <a
               href="#contact"
@@ -242,30 +244,30 @@ export default function ServicesSection() {
                   // doorlopen niet, zodat zoekmachines elke dienst één keer zien.
                   const Title = isCopy ? "p" : "h3";
                   return (
-                  // Alle kaarten even breed; flex rekt ze even hoog.
-                  <div
-                    key={slideIndex}
-                    className="flex shrink-0 grow-0 basis-[calc((100%-(var(--per-view)-1)*var(--gap))/var(--per-view))]"
-                    aria-hidden={isCopy ? true : undefined}
-                  >
-                    <div className="w-full overflow-hidden rounded-xl bg-white shadow-card">
-                      <figure className="relative aspect-video">
-                        <Image
-                          src={service.image}
-                          alt=""
-                          fill
-                          sizes="(max-width: 768px) 90vw, 380px"
-                          className="object-cover"
-                        />
-                      </figure>
-                      <div className="p-6">
-                        <Title className="mb-3 font-display text-2xl/[1.125] font-semibold text-brand uppercase">
-                          {service.title}
-                        </Title>
-                        <p>{service.description}</p>
+                    // Alle kaarten even breed; flex rekt ze even hoog.
+                    <div
+                      key={slideIndex}
+                      className="flex shrink-0 grow-0 basis-[calc((100%-(var(--per-view)-1)*var(--gap))/var(--per-view))]"
+                      aria-hidden={isCopy ? true : undefined}
+                    >
+                      <div className="w-full overflow-hidden rounded-xl bg-white shadow-card">
+                        <figure className="relative aspect-video">
+                          <Image
+                            src={service.image}
+                            alt=""
+                            fill
+                            sizes="(max-width: 768px) 90vw, 380px"
+                            className="object-cover"
+                          />
+                        </figure>
+                        <div className="p-6">
+                          <Title className="mb-3 font-display text-2xl/[1.125] font-semibold text-brand uppercase">
+                            {service.title}
+                          </Title>
+                          <p>{service.description}</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
                   );
                 })}
               </div>
